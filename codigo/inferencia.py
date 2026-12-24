@@ -1,4 +1,4 @@
-"""Capítulo 12. Intervalos de confianza y pruebas de hipótesis."""
+"""Intervalos de confianza y pruebas de hipótesis."""
 import numpy as np
 from scipy import stats
 from sklearn.datasets import load_breast_cancer
@@ -38,4 +38,4 @@ for i in range(50):
 print("Intervalos que no contienen 30%:", fuera, "de 50")
 ax.axhline(.30, color=DORADO, lw=1.8); ax.set_xlabel("Muestra (50 estudios repetidos de n = 240)"); ax.set_ylabel("Prevalencia estimada")
 ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, 0))
-guardar(fig, "cap12_intervalos")
+guardar(fig, "intervalos")

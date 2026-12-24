@@ -1,0 +1,106 @@
+\chapter{Evidencias y evaluación por unidad}
+\label{cap:evidencias}
+
+Los porcentajes son los del programa oficial. Cada unidad vale 33.33\,\% de la calificación final.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\cabeza Evidencia & \sffamily\bfseries Unidad I & \sffamily\bfseries Unidad II & \sffamily\bfseries Unidad III \\
+\midrule
+Reporte de indagación & 10\,\% & 10\,\% & 10\,\% \\
+Mapa conceptual & 20\,\% & & \\
+Reporte de protocolo preliminar & & 10\,\% & \\
+Sábana analítica & & 10\,\% & \\
+Reporte de protocolo final & & & 30\,\% \\
+Reporte de práctica & 10\,\% & 10\,\% & 30\,\% \\
+Evaluación escrita & 60\,\% & 60\,\% & \\
+Evaluación oral & & & 30\,\% \\
+\midrule
+\textbf{Total} & \textbf{100\,\%} & \textbf{100\,\%} & \textbf{100\,\%} \\
+\bottomrule
+\end{tabular}
+\caption{Evidencias del portafolio y su valor.}
+\end{table}
+
+\begin{ejemplo}[calcula tu calificación de la Unidad I]
+Indagación 9, mapa 10, práctica 8 y examen 7:
+\[
+9(0.10)+10(0.20)+8(0.10)+7(0.60)=0.9+2.0+0.8+4.2=7.9 .
+\]
+\end{ejemplo}
+
+Lo que sigue explica cada evidencia. Las listas de cotejo son una guía para revisar tu trabajo \emph{antes} de entregarlo.
+
+\section{Reporte de indagación}
+Texto de dos a cuatro cuartillas que responde una pregunta con fuentes confiables. No es un resumen por autor: es una respuesta.
+\begin{itemize}[label=$\square$,itemsep=1pt]
+  \item La introducción dice qué pregunta se responde.
+  \item Usa al menos cinco fuentes científicas, tres de los últimos cinco años.
+  \item Compara lo que dicen las fuentes; no las enumera.
+  \item Cierra con una conclusión propia.
+  \item Las citas y la lista de referencias coinciden y siguen APA 7.
+\end{itemize}
+\textbf{Temas sugeridos.} Unidad I: los métodos de la ciencia en la medicina, o la ética en la investigación. Unidad II: antecedentes de tu
+problema. Unidad III: cómo se ha analizado tu problema en otros estudios.
+
+\section{Mapa conceptual (Unidad I)}
+Organiza los conceptos de lo general a lo particular y los une con \textbf{palabras de enlace} que forman frases con sentido.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=.95\linewidth}\begin{tikzpicture}[font=\sffamily\small,n/.style={rounded corners=3pt,text width=2.9cm,align=center,minimum height=.9cm,text=white,fill=guinda},
+ l/.style={font=\sffamily\footnotesize\itshape,color=gris,fill=white,inner sep=1.5pt},a/.style={-{Stealth},thick,dorado}]
+  \node[n] (a) at (0,0) {Investigación};
+  \node[n,fill=verde] (b) at (-5,-2) {Experimental}; \node[n,fill=verde] (c) at (5,-2) {Observacional};
+  \node[n,fill=ambar] (b1) at (-5,-4.2) {Ensayo clínico};
+  \node[n,fill=ambar] (c1) at (1,-4.2) {Transversal}; \node[n,fill=ambar] (c2) at (5,-4.2) {Cohorte}; \node[n,fill=ambar] (c3) at (9,-4.2) {Casos y controles};
+  \draw[a] (a) -- node[l]{si interviene, es} (b); \draw[a] (a) -- node[l]{si solo observa, es} (c);
+  \draw[a] (b) -- node[l]{con azar, es} (b1);
+  \draw[a] (c) -- node[l,pos=.6,left]{mide una vez} (c1); \draw[a] (c) -- node[l]{parte de la exposición} (c2); \draw[a] (c) -- node[l,pos=.35,right=6pt]{parte del desenlace} (c3);
+\end{tikzpicture}\end{adjustbox}
+\caption{Fragmento de un mapa conceptual. Lee en voz alta cada línea: debe sonar como una frase.}
+\end{figure}
+\begin{itemize}[label=$\square$,itemsep=1pt]
+  \item Cubre los temas 1.1 a 1.4.
+  \item Va de lo general a lo particular.
+  \item Todas las líneas llevan palabras de enlace.
+  \item Hay al menos dos enlaces cruzados entre ramas distintas.
+  \item Se entiende sin explicación.
+\end{itemize}
+
+\section{Sábana analítica (Unidad II)}
+Tabla con los artículos de tu marco teórico (capítulo~\ref{cap:literatura}).
+\begin{itemize}[label=$\square$,itemsep=1pt]
+  \item Tiene al menos diez artículos, todos leídos.
+  \item Cada resultado incluye números, no solo ``fue significativo''.
+  \item Hay limitaciones en todas las filas.
+  \item Termina con un párrafo que dice qué falta por investigar.
+\end{itemize}
+
+\section{Protocolo preliminar (Unidad II) y final (Unidad III)}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{YYY}
+\toprule
+\cabeza Preliminar & \sffamily\bfseries Final & \sffamily\bfseries Diferencia \\
+\midrule
+Título, marco teórico, planteamiento, justificación, objetivos, hipótesis, diseño, variables, muestra, plan de análisis, ética, cronograma &
+Todo lo anterior, corregido, más resultados, discusión, conclusiones, recomendaciones y perspectivas & El primero está en futuro; el segundo, en
+pasado \\
+\bottomrule
+\end{tabularx}
+\caption{Del protocolo al informe final.}
+\end{table}
+Revisa los dos con la lista de verificación del apéndice~\ref{ap:formatos}.
+
+\section{Evaluación oral (Unidad III)}
+Exposición del proyecto por equipo, con preguntas a \emph{cualquiera} de los integrantes. El video del capítulo~\ref{cap:video} puede servir de
+apoyo, según lo indique el profesor.
+\begin{itemize}[label=$\square$,itemsep=1pt]
+  \item Todos los integrantes pueden explicar el método y los resultados.
+  \item Se respeta el tiempo.
+  \item Las láminas tienen más figuras que texto.
+  \item Se mencionan las limitaciones sin que el público las pregunte.
+\end{itemize}

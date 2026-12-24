@@ -1,106 +1,112 @@
-\chapter{Prácticas del curso}
+\chapter{Prácticas}
 \label{cap:practicas}
+\begin{sloppypar}
 
-Las tres prácticas llevan a un conjunto de datos o a un caso real lo que se vio en las unidades. Se entregan en equipo,
-en PDF, con las referencias en Vancouver o APA 7.
+El programa oficial establece tres prácticas de 12 horas, una por unidad. Define su nombre y su duración; las actividades que siguen son la
+propuesta de este manual. Las tres alimentan el proyecto del semestre y se entregan con un reporte.
 
-\section{Práctica 1. Análisis metodológico de los tumores de mama}
+\section{Práctica 1. Información científica biomédica}
+\textbf{Unidad I · 12 horas · 10\,\% de la unidad}
 
-\textbf{Temas:} tipos de estudio, variables y estadística descriptiva (capítulos~\ref{cap:variables}, \ref{cap:tipos} y
-\ref{cap:descriptiva}).
+\textbf{Propósito.} Pasar de un suceso observado a una pregunta respaldada por la literatura.
 
-\textbf{Datos:} \ingles{Breast Cancer Wisconsin (Diagnostic)} \parencite{street1993}, incluido en scikit-learn. El cuaderno
-\texttt{codigo/practica1\_cancer\_mama.ipynb} se abre en Google Colab.
-
-\subsection*{Parte I. Análisis metodológico}
+\subsection*{Parte A. Del suceso a la pregunta}
 \begin{enumerate}
-  \item ¿Qué tipo de estudio representa este conjunto de datos? Usa las cuatro preguntas del capítulo~\ref{cap:tipos}.
-  \item Identifica la unidad de análisis, la población y la muestra.
-  \item Clasifica las variables: cualitativas o cuantitativas, dependiente e independientes, y su escala.
-  \item Plantea un problema de investigación, un objetivo general y dos específicos.
-  \item Formula $H_0$ y $H_1$.
-\end{enumerate}
-
-\subsection*{Parte II. Exploración con Python}
-\begin{lstlisting}
-import matplotlib.pyplot as plt
-from sklearn.datasets import load_breast_cancer
-
-datos = load_breast_cancer(as_frame=True)
-df = datos.frame
-df["diagnostico"] = df["target"].map({0: "maligno", 1: "benigno"})   # 0 = maligno
-
-print(df.shape)                                   # observaciones y columnas
-print(df["diagnostico"].value_counts())           # tabla de frecuencias
-
-vars_ = ["mean radius", "mean texture", "mean area"]
-print(df.groupby("diagnostico")[vars_].agg(["mean", "median", "std"]).round(2))
-
-df.boxplot(column="mean radius", by="diagnostico")
-plt.suptitle(""); plt.ylabel("Radio medio"); plt.show()
-\end{lstlisting}
-
-\begin{recuerda}
-En scikit-learn el código es \textbf{0 = maligno} y \textbf{1 = benigno}, al revés de lo que uno supondría. Quien no lee el
-diccionario de datos concluye que los tumores benignos son los más grandes.
-\end{recuerda}
-
-\subsection*{Parte III. Interpretación y reflexión crítica}
-\begin{enumerate}
-  \item ¿Se observan diferencias entre los benignos y los malignos? Apóyate en la tabla~\ref{tab:mama}.
-  \item ¿Se puede afirmar causalidad? ¿Qué estudio haría falta y para qué pregunta?
-  \item Identifica al menos tres sesgos o limitaciones. Pistas: ¿de cuántos hospitales vienen los datos?, ¿de qué época?, ¿se
-  conoce la edad de las pacientes?, ¿a quién se le hace una biopsia?
-  \item Propón tres mejoras si esto fuera un protocolo.
-\end{enumerate}
-
-\begin{ejemplo}[orientación para la parte I]
-Es un estudio \textbf{observacional} (nadie asignó el diagnóstico), \textbf{analítico} (compara dos grupos),
-\textbf{transversal} (cada masa se midió una vez) y su unidad de análisis es el \textbf{tumor}, a partir de una muestra
-obtenida con aguja fina. La muestra es de 569 casos de un solo centro. El diagnóstico es cualitativo nominal con dos
-categorías; el radio, el área y la textura son cuantitativas continuas.
-\end{ejemplo}
-
-\section{Práctica 2. Transmisión de VIH de madre a hijo}
-
-\textbf{Temas:} tipos de estudio, sesgos y causalidad (capítulos~\ref{cap:tipos} y \ref{cap:sesgos}).
-
-\textbf{Datos:} descarga tú mismo los archivos CSV de la página de VIH de \ingles{Our World in Data}
-(\url{https://ourworldindata.org/hiv-aids}) o de AIDSinfo de ONUSIDA (\url{https://aidsinfo.unaids.org}): nuevas
-infecciones en niños y cobertura de antirretrovirales en embarazadas. Anota la fecha y el enlace exacto de descarga.
-
-\begin{recuerda}
-Usa solo cifras descargadas de la fuente. No uses tablas copiadas de un chat ni de una página sin origen. Y lee las notas:
-la mayoría de estas cifras son \textbf{estimaciones de modelos}, no conteos directos.
-\end{recuerda}
-
-\begin{enumerate}
-  \item Clasifica el conjunto de datos: enfoque, diseño, alcance y temporalidad. Justifica.
-  \item Identifica la unidad de análisis (cuidado: no son las personas), la población y la muestra.
-  \item Identifica la variable dependiente, las independientes y su escala.
-  \item Explica cómo se estudiaría la transmisión con un transversal, una cohorte, casos y controles, y un ensayo clínico. Para
-  cada uno: qué se mediría, ventajas y limitaciones.
-  \item ¿Cuál es el más adecuado para analizar factores de riesgo? ¿Cuál tiene mayor nivel de evidencia? ¿Cuál sería más factible
-  en un hospital?
-  \item Grafica la cobertura y las nuevas infecciones de tres países. ¿Se observa asociación? ¿Se puede afirmar causalidad?
-  \item Identifica un sesgo de selección, uno de información y una variable confusora.
-  \item Propón un protocolo breve: tipo de estudio, justificación, variables y diseño.
-\end{enumerate}
-
-\section{Práctica 3. De la captación del suceso a la planeación}
-
-\textbf{Temas:} capítulos~\ref{cap:planteamiento}, \ref{cap:objetivos} y \ref{cap:tipos}. Es el punto de partida de tu
-protocolo.
-
-\begin{enumerate}
-  \item Describe un fenómeno clínico observado en tu práctica: aumento de casos, complicaciones frecuentes, baja adherencia\ldots
+  \item Describe un fenómeno clínico observado: aumento de casos, complicaciones frecuentes, baja adherencia\ldots
   \item Explica por qué importa desde el punto de vista clínico, epidemiológico o de salud pública. Cita datos.
   \item Redacta el suceso como un problema \emph{mal} formulado e identifica sus errores.
   \item Reformúlalo como pregunta clara, específica y medible, con población, variables y contexto.
   \item Identifica la variable dependiente y al menos tres independientes.
-  \item Clasifica tu propuesta: enfoque, diseño, alcance y dimensión temporal. Justifica.
-  \item Propón el tipo de estudio más adecuado y explica por qué descartaste los otros.
-  \item Concluye en un párrafo: ¿por qué la planeación es una etapa fundamental?
+\end{enumerate}
+\subsection*{Parte B. Buscar}
+\begin{enumerate}[resume]
+  \item Traduce tu pregunta a descriptores DeCS y MeSH y escribe tu estrategia (capítulo~\ref{cap:literatura}).
+  \item Búscala en PubMed y en SciELO. Anota fecha, estrategia y número de resultados.
+  \item Elige cinco artículos de los últimos cinco años y clasifica su tipo de estudio con el árbol de la figura~\ref{fig:arbol}.
+\end{enumerate}
+\subsection*{Parte C. Comparar diseños: transmisión de VIH de madre a hijo}
+\begin{enumerate}[resume]
+  \item Descarga de \url{https://ourworldindata.org/hiv-aids} o de \url{https://aidsinfo.unaids.org} las cifras de nuevas infecciones en niños
+  y de cobertura de antirretrovirales en embarazadas. Anota el enlace y la fecha.
+  \item Clasifica el conjunto: enfoque, diseño, alcance y temporalidad. ¿Cuál es la unidad de análisis?
+  \item Explica cómo se estudiaría el tema con un transversal, una cohorte, casos y controles, y un ensayo clínico: qué se mediría, ventajas y
+  limitaciones. ¿Cuál es mejor para factores de riesgo? ¿Cuál es más factible en un hospital?
+  \item ¿Se puede afirmar causalidad con esos datos? Justifica.
+\end{enumerate}
+\begin{recuerda}
+Usa solo cifras descargadas de la fuente. No uses tablas copiadas de un chat ni de una página sin origen. Y lee las notas: la mayoría son
+\textbf{estimaciones de modelos}, no conteos directos.
+\end{recuerda}
+
+\section{Práctica 2. Tecnologías en la investigación científica}
+\textbf{Unidad II · 12 horas · 10\,\% de la unidad}
+
+\textbf{Propósito.} Usar herramientas digitales para armar el protocolo preliminar y su instrumento.
+
+\begin{enumerate}
+  \item \textbf{Gestor de referencias.} Instala Zotero o Mendeley, importa tus artículos por DOI, corrige los datos mal capturados y genera la
+  lista en APA 7 y en Vancouver.
+  \item \textbf{Sábana analítica.} Llena una con al menos diez artículos (apéndice~\ref{ap:formatos}).
+  \item \textbf{Documento compartido.} Escribe el protocolo preliminar en un documento en línea con control de cambios.
+  \item \textbf{Tamaño de muestra.} Calcúlalo a mano y compruébalo con OpenEpi o con el programa
+  \script{muestra.py} del repositorio.
+  \item \textbf{Cuestionario digital.} Pásalo a Microsoft Forms, con el consentimiento como primera pregunta obligatoria, saltos y opción
+  ``prefiero no contestar''. Aplícalo a cinco compañeros y corrige lo que no se entendió.
+  \item \textbf{Inteligencia artificial.} Pide a un asistente cinco referencias sobre tu tema y verifica una por una si existen. Reporta cuántas
+  eran falsas o tenían datos equivocados.
 \end{enumerate}
 
-El caso de obesidad infantil del capítulo~\ref{cap:planteamiento} es un ejemplo resuelto de esta práctica.
+\section{Práctica 3. Herramientas estadísticas para la sistematización de datos}
+\textbf{Unidad III · 12 horas · 30\,\% de la unidad}
+
+\textbf{Propósito.} Limpiar, organizar y describir una base de datos, y escribir los resultados.
+
+\subsection*{Parte A. Limpiar y describir}
+\textbf{Datos:} \texttt{codigo/datos/practica3\_sucia.csv}, 122 filas \textbf{simuladas} de embarazadas en el tercer trimestre. El diccionario es
+la tabla~\ref{tab:diccionario}.
+\begin{enumerate}
+  \item Encuentra los errores: hay dos folios repetidos y seis valores mal capturados. Anótalos en una bitácora.
+  \item Corrige lo que se deduce sin duda y deja vacío lo demás. Compara con \texttt{practica3\_limpia.csv}, que hace las veces de las hojas
+  originales.
+  \item Con la base limpia, crea \texttt{anemia} (1 si \texttt{hb} es menor de 11.0).
+  \item Haz la tabla de frecuencias de escolaridad y la gráfica adecuada.
+  \item Calcula media, mediana y DE de la edad y de la hemoglobina.
+  \item Construye la tabla de contingencia de hierro y anemia, con los porcentajes que permiten comparar.
+  \item Escribe los resultados en un párrafo, sin afirmar causalidad.
+\end{enumerate}
+
+\subsection*{Parte B. Datos reales: tumores de mama}
+\textbf{Datos:} \ingles{Breast Cancer Wisconsin (Diagnostic)} \parencite{street1993}. El cuaderno se abre en Google
+Colab: \texttt{codigo/practica\_cancer\_mama.ipynb}.
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_breast_cancer
+
+df = load_breast_cancer(as_frame=True).frame
+df["diagnostico"] = df["target"].map({0: "maligno", 1: "benigno"})   # 0 = maligno
+
+print(df["diagnostico"].value_counts())           # tabla de frecuencias
+vars_ = ["mean radius", "mean texture", "mean area"]
+print(df.groupby("diagnostico")[vars_].agg(["mean", "median", "std"]).round(2))
+df.boxplot(column="mean radius", by="diagnostico"); plt.show()
+\end{lstlisting}
+\end{minipage}
+
+\begin{enumerate}[resume]
+  \item Clasifica el estudio e identifica la unidad de análisis, la población, la muestra y la escala de tres variables.
+  \item Plantea un problema, un objetivo general, $H_0$ y $H_1$.
+  \item Compara tus resultados con la tabla~\ref{tab:mama}. ¿Hay diferencias entre benignos y malignos? ¿Se puede afirmar causalidad?
+  \item Menciona tres sesgos o limitaciones y tres mejoras. Pistas: ¿de cuántos hospitales vienen?, ¿de qué época?, ¿se conoce la edad de las
+  pacientes?, ¿a quién se le hace una biopsia?
+\end{enumerate}
+
+\begin{recuerda}
+En scikit-learn el código es \textbf{0 = maligno} y \textbf{1 = benigno}, al revés de lo que uno supondría. Quien no lee el diccionario concluye
+que los tumores benignos son los más grandes.
+\end{recuerda}
+
+\subsection*{Parte C. Tu proyecto}
+Repite la parte A con los datos de tu encuesta.
+\end{sloppypar}

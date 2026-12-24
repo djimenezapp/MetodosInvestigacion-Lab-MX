@@ -1,4 +1,4 @@
-"""Capítulo 8. Validez y confiabilidad de una medición."""
+"""Validez y confiabilidad de una medición."""
 import numpy as np
 from comun import *
 
@@ -26,4 +26,4 @@ for q, dx, dy in ((.01, .03, -.03), (.10, .025, -.05), (.30, .02, -.09)):
 ax.set_xlabel("Prevalencia de la enfermedad"); ax.set_ylabel("Valor predictivo positivo")
 f = matplotlib.ticker.PercentFormatter(1, 0); ax.xaxis.set_major_formatter(f); ax.yaxis.set_major_formatter(f)
 ax.set_ylim(0, 1.02)
-guardar(fig, "cap08_vpp")
+guardar(fig, "vpp")

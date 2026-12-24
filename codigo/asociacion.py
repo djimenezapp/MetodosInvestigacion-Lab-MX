@@ -1,4 +1,4 @@
-"""Capítulo 13. Medidas de frecuencia, asociación e impacto."""
+"""Medidas de frecuencia, asociación e impacto."""
 from math import exp, log, sqrt
 from scipy.stats import norm
 from comun import *

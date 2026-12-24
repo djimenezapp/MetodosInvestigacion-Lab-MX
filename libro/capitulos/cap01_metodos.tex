@@ -1,0 +1,180 @@
+\chapter{La metodología de la investigación científica}
+\label{cap:ciencia}
+\tema{1.1}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Explicar qué distingue al conocimiento científico de la experiencia personal.
+  \item Diferenciar los métodos generales de la ciencia: inductivo, deductivo, analítico y sintético.
+  \item Reconocer los métodos particulares: experimental, clínico, epidemiológico, sociológico y estadístico.
+  \item Decidir qué método ayuda a responder una pregunta de salud.
+\end{itemize}
+\end{objetivos}
+
+\section{¿Por qué un médico necesita saber investigar?}
+
+Durante siglos la sangría se consideró un buen tratamiento para casi cualquier fiebre.
+Los médicos que la usaban no eran tontos: veían mejorar a muchos de sus pacientes. Lo
+que no veían era qué habría pasado sin la sangría. La experiencia clínica es valiosa,
+pero tiene trampas: recordamos mejor los casos llamativos, solo vemos a los pacientes que
+regresan y atribuimos al tratamiento mejorías que habrían ocurrido solas.
+
+La investigación es la manera ordenada de no caer en esas trampas. Aunque nunca publiques
+un artículo, vas a decidir con base en estudios hechos por otros, y tendrás que saber
+cuáles merecen confianza.
+
+\begin{definicion}{Investigación científica}
+Proceso \concepto{sistemático}, \concepto{crítico} y \concepto{empírico} que se aplica al
+estudio de un fenómeno para producir conocimiento que otros puedan verificar
+\parencite{hernandez2018}.
+\end{definicion}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.7cm}YY}
+\toprule
+\cabeza Aspecto & \sffamily\bfseries Experiencia personal & \sffamily\bfseries Conocimiento científico \\
+\midrule
+Origen & Casos que me tocó ver & Observaciones planeadas de una muestra definida \\
+Medición & ``Yo lo vi mejor'' & Instrumentos y criterios iguales para todos \\
+Comparación & Casi nunca hay & Existe un grupo o valor de referencia \\
+Verificación & Depende de quién lo cuenta & Cualquiera puede repetir el procedimiento \\
+Error & No se reconoce & Se estima y se informa \\
+\bottomrule
+\end{tabularx}
+\caption{De la experiencia al conocimiento científico.}
+\end{table}
+
+\section{Método, metodología y técnica}
+
+Se confunden con facilidad. El \concepto{método} es el camino ordenado para llegar a un conocimiento. La
+\concepto{técnica} es el procedimiento concreto que se usa en el camino: una entrevista, una biometría hemática, una
+encuesta. La \concepto{metodología} es el estudio de los métodos: por qué se elige uno y no otro, y qué límites tiene.
+
+\section{Métodos generales de la ciencia}
+
+Son formas de razonar. Sirven en cualquier disciplina.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.7cm}YY}
+\toprule
+\cabeza Método & \sffamily\bfseries Cómo avanza & \sffamily\bfseries Ejemplo \\
+\midrule
+Inductivo & De casos particulares a una regla general & Varios bebés con la misma malformación; sus madres tomaron el mismo
+fármaco. Quizá el fármaco la causa \\
+Deductivo & De una regla general a un caso & Si la falta de hierro produce anemia, esta paciente sin hierro en la dieta podría
+tenerla \\
+Hipotético-deductivo & Se propone una hipótesis, se deduce qué debería observarse y se comprueba & Si lavarse las manos evita
+infecciones, habrá menos donde se laven más \\
+Analítico & Separa el todo en sus partes & Estudiar por separado edad, dieta y embarazos previos \\
+Sintético & Reúne las partes para entender el todo & Integrar los hallazgos en una sola explicación \\
+\bottomrule
+\end{tabularx}
+\caption{Métodos generales de la ciencia.}
+\end{table}
+
+La inducción propone, pero no prueba: por muchos cisnes blancos que veas, el siguiente puede ser negro. La deducción es segura
+solo si la regla de la que parte es verdadera. La ciencia combina las dos: los casos sugieren una idea y la idea se pone a prueba.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[font=\sffamily\small,n/.style={rounded corners=3pt,text width=3.3cm,align=center,minimum height=1.1cm,text=white}]
+  \node[n,fill=verde] (o) at (0,0) {Observaciones\\ \footnotesize casos, datos};
+  \node[n,fill=guinda] (h) at (6.5,2) {Hipótesis o teoría\\ \footnotesize regla general};
+  \node[n,fill=ambar] (p) at (13,0) {Predicción\\ \footnotesize qué debería verse};
+  \draw[-{Stealth},thick,dorado] (o) to[bend left=18] node[above left,color=tinta] {inducción} (h);
+  \draw[-{Stealth},thick,dorado] (h) to[bend left=18] node[above right,color=tinta] {deducción} (p);
+  \draw[-{Stealth},thick,dorado] (p) -- node[below,color=tinta] {se comprueba con nuevos datos} (o);
+\end{tikzpicture}\end{adjustbox}
+\caption{Inducción y deducción forman un ciclo.}
+\end{figure}
+
+\section{El método científico}
+
+El \concepto{método científico} ordena ese ciclo en pasos: observar, preguntar, revisar lo que se sabe, proponer una hipótesis,
+ponerla a prueba, analizar, concluir y comunicar. Tiene cuatro rasgos que no se negocian:
+
+\begin{itemize}
+  \item \textbf{Es empírico:} se apoya en datos, no en la autoridad de quien habla.
+  \item \textbf{Es verificable:} otros pueden repetirlo.
+  \item \textbf{Es falsable:} se puede imaginar un resultado que mostraría que la hipótesis es falsa. Si nada podría
+  contradecirla, no es una hipótesis científica.
+  \item \textbf{Es provisional:} corrige sus conclusiones cuando aparecen mejores datos.
+\end{itemize}
+
+\begin{caso}{Semmelweis y el lavado de manos}
+En 1847, en Viena, Ignaz Semmelweis notó que en la sala atendida por médicos y estudiantes morían muchas más mujeres de fiebre
+puerperal que en la sala atendida por parteras. \textbf{Observó} la diferencia y \textbf{descartó} explicaciones: no eran el clima
+ni la posición del parto. Un colega se cortó durante una autopsia y murió con un cuadro parecido. \textbf{Propuso} que los médicos
+llevaban en las manos ``partículas'' de los cadáveres. \textbf{Predijo} que, si se lavaban con una solución clorada, habría menos
+muertes. \textbf{Lo probó} y la mortalidad cayó. Sus colegas tardaron años en aceptarlo.
+
+\medskip
+Identifica en el relato la inducción, la deducción y la comparación.
+\end{caso}
+
+\section{Métodos particulares}
+
+Cada campo adapta el método científico a su objeto de estudio.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{L{2.2cm}YYY}
+\toprule
+\cabeza Método & \sffamily\bfseries Qué estudia & \sffamily\bfseries Qué lo caracteriza & \sffamily\bfseries Con la hipertensión \\
+\midrule
+Experimental & Causas & El investigador modifica algo y controla lo demás & Probar un fármaco contra placebo \\
+Clínico & A la persona enferma & Interrogatorio, exploración, diagnóstico, tratamiento y evolución & Diagnosticar y seguir a un
+paciente \\
+Epidemiológico & La salud de poblaciones & Quién enferma, dónde, cuándo y por qué & ¿Es más frecuente en choferes? \\
+Sociológico & La vida en sociedad & Entrevista, observación, encuesta; atiende creencias y desigualdad & ¿Por qué dejan el
+tratamiento? \\
+Estadístico & Conjuntos de datos & Recoger, organizar, resumir e interpretar datos con variación & Calcular la prevalencia y
+comparar grupos \\
+\bottomrule
+\end{tabularx}
+\caption{Métodos particulares frente a un mismo problema.}
+\label{tab:metodos}
+\end{table}
+
+\begin{clinica}[el método clínico también investiga]
+Un diagnóstico es una hipótesis. Partes de síntomas (observación), piensas en diagnósticos posibles (hipótesis), deduces qué
+debería salir en los estudios (predicción) y los pides para confirmar o descartar (prueba). La diferencia con la investigación es
+el propósito: la clínica busca ayudar a \emph{este} paciente; la investigación, producir un conocimiento que sirva para otros.
+\end{clinica}
+
+En la práctica se combinan. Para reducir la hipertensión en una comunidad se necesita saber cuánta hay (epidemiológico y
+estadístico), qué tratamiento funciona (experimental), por qué la gente lo abandona (sociológico) y cómo atender a cada persona
+(clínico).
+
+\begin{recuerda}
+El método se elige por la pregunta. Ninguno es ``el científico'' y los demás no: lo que hace científico a un estudio es que sea
+sistemático, verificable y honesto con sus límites.
+\end{recuerda}
+
+\begin{actividad}[¿experiencia o evidencia?]
+En equipos, escriban tres afirmaciones que hayan escuchado en un hospital o en su casa
+(``los antibióticos bajan la fiebre'', ``las quemaduras se curan con pasta de dientes''). Para
+cada una respondan: ¿de dónde viene?, ¿qué dato la apoyaría?, ¿con qué habría que
+comparar? Compartan la más interesante con el grupo.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Cuál es la diferencia entre método, metodología y técnica?
+  \item Explica la inducción y la deducción con un ejemplo médico.
+  \item Menciona tres diferencias entre la experiencia personal y el conocimiento científico.
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item ¿Qué método particular usarías para: (a) saber si una vacuna protege; (b) entender por qué algunas familias no
+  vacunan; (c) saber en qué alcaldías hay más dengue; (d) averiguar qué tiene un paciente con fiebre?
+  \item Un médico afirma: ``desde que receto este jarabe, mis pacientes con catarro mejoran en una semana''. Explica qué falta
+  para aceptar que el jarabe funciona.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Qué afirmación que hayas oído sobre la salud no se podría demostrar falsa de ninguna manera?
+\end{ejs}

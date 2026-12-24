@@ -1,8 +1,11 @@
 \chapter{Estadística descriptiva}
 \label{cap:descriptiva}
+\tema{3.3 y 3.4.3}
 
 \begin{objetivos}
 \begin{itemize}
+  \item Calcular frecuencias, porcentajes, proporciones, razones y tasas.
+  \item Construir y leer una tabla de contingencia.
   \item Resumir una variable con la medida adecuada a su escala y su distribución.
   \item Calcular e interpretar media, mediana, moda, desviación estándar y cuartiles.
   \item Leer histogramas y diagramas de caja.
@@ -16,6 +19,58 @@ La \concepto{estadística descriptiva} resume los datos que tienes. La \concepto
 inferencial} usa esos datos para decir algo de quienes no estudiaste. ``El 30\,\% de las 240
 embarazadas de la muestra tiene anemia'' es descriptiva. ``Entre 24\,\% y 36\,\% de las embarazadas de la
 población tiene anemia'' es inferencial. Siempre se empieza por la primera.
+
+\section{Contar: frecuencias, porcentajes, proporciones y tasas}
+
+\subsection{La tabla de frecuencias}
+En una consulta se clasificó el peso de 40 pacientes (datos ficticios):
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\cabeza Clasificación & \sffamily\bfseries Frecuencia ($f$) & \sffamily\bfseries Porcentaje & \sffamily\bfseries Porcentaje acumulado \\
+\midrule
+Peso normal & 14 & 35.0 & 35.0 \\
+Sobrepeso & 16 & 40.0 & 75.0 \\
+Obesidad & 10 & 25.0 & 100.0 \\
+\midrule
+Total & 40 & 100.0 & \\
+\bottomrule
+\end{tabular}
+\caption{Tabla de frecuencias.}
+\end{table}
+
+El porcentaje acumulado solo tiene sentido si las categorías tienen orden. Aquí dice que 75\,\% tiene sobrepeso o menos.
+
+Una variable continua se agrupa en \concepto{intervalos de clase} iguales y que no se encimen: 18--24, 25--31, 32--38. Entre 5 y 10
+intervalos suelen bastar.
+
+\subsection{Cuatro maneras de comparar dos números}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.2cm}L{5.4cm}Y}
+\toprule
+\cabeza Medida & \sffamily\bfseries Cálculo & \sffamily\bfseries Ejemplo \\
+\midrule
+Proporción & Parte / total (la parte está incluida) & 10 de 40 con obesidad: $10/40=0.25$ \\
+Porcentaje & Proporción $\times$ 100 & 25\,\% \\
+Razón & Un grupo / otro grupo distinto & 24 mujeres y 16 hombres: $24/16=1.5$ mujeres por cada hombre \\
+Tasa & Eventos / población en riesgo en un periodo, por 1000 o 100\,000 & 30 casos por 100\,000 habitantes en 2026 \\
+\bottomrule
+\end{tabularx}
+\caption{Proporción, porcentaje, razón y tasa.}
+\end{table}
+
+\begin{ejemplo}[¿dónde hay más dengue?]
+En un año ficticio, el municipio A tuvo 48 casos y el B, 30. ¿Está peor A? Depende de cuánta gente vive ahí: A tiene 160\,000 habitantes
+y B, 60\,000.
+\[
+A:\ \frac{48}{160\,000}\times100\,000=30 \qquad B:\ \frac{30}{60\,000}\times100\,000=50 .
+\]
+La tasa es de 30 por 100\,000 en A y de 50 por 100\,000 en B. El problema es mayor en B, aunque tenga menos casos.
+\end{ejemplo}
 
 \section{El centro}
 
@@ -74,7 +129,7 @@ para describirla:
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.84\linewidth]{figuras/cap11_normal.pdf}
+\includegraphics[width=.84\linewidth]{figuras/normal.pdf}
 \caption{Pesos al nacer con distribución normal, media de 3100 g y DE de 450 g. Dentro de una, dos y
 tres desviaciones está alrededor del 68\,\%, el 95\,\% y el 99.7\,\% de los bebés.}
 \label{fig:normal}
@@ -87,9 +142,56 @@ recién nacidos pesaría menos. Así funcionan las curvas de crecimiento.
 No todo es normal. Si la media y la mediana son muy distintas, o la DE es mayor que la mitad de la media
 en una variable que no puede ser negativa, sospecha asimetría y mira el histograma.
 
+\section{Cruzar dos variables: la tabla de contingencia}
+\label{sec:contingencia}
+
+Una \concepto{tabla de contingencia} muestra cuántas personas hay en cada combinación de dos variables cualitativas. Este es un
+transversal ficticio con 220 embarazadas:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\cabeza & \sffamily\bfseries Con anemia & \sffamily\bfseries Sin anemia & \sffamily\bfseries Total \\
+\midrule
+Toma hierro & 18 & 82 & 100 \\
+No toma hierro & 36 & 84 & 120 \\
+\midrule
+Total & 54 & 166 & 220 \\
+\bottomrule
+\end{tabular}
+\caption{Consumo de hierro y anemia en 220 embarazadas (datos ficticios).}
+\label{tab:contingencia}
+\end{table}
+
+Los números solos no se pueden comparar, porque los grupos son de distinto tamaño. Se calculan porcentajes, y hay tres:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.8cm}L{3.9cm}Y}
+\toprule
+\cabeza Porcentaje & \sffamily\bfseries Cálculo & \sffamily\bfseries Se lee \\
+\midrule
+Por renglón & $18/100=18\,\%$; $36/120=30\,\%$ & De las que toman hierro, 18\,\% tiene anemia; de las que no, 30\,\% \\
+Por columna & $36/54=66.7\,\%$ & De las que tienen anemia, dos de cada tres no toman hierro \\
+Del total & $36/220=16.4\,\%$ & 16.4\,\% de la muestra no toma hierro y además tiene anemia \\
+\bottomrule
+\end{tabularx}
+\caption{Tres porcentajes de la misma tabla.}
+\end{table}
+
+¿Cuál uso? \textbf{El que suma 100 en los grupos que quieres comparar.} Si la exposición va en los renglones, porcentajes por renglón.
+Aquí la comparación útil es 18\,\% contra 30\,\%.
+
+El error clásico es leer al revés. ``El 66.7\,\% de las que no toman hierro tiene anemia'' es falso: es el 30\,\%. El 66.7\,\% es el
+porcentaje de no tomar hierro \emph{entre las que tienen anemia}.
+
+La tabla describe a estas 220 mujeres. Saber si la diferencia podría deberse al azar es tarea de la estadística inferencial, que verás
+en Metodología de la Investigación~II y que se adelanta en el capítulo~\ref{cap:inferencia}.
+
 \section{Un caso real: tumores de mama}
 
-La práctica 1 del curso (capítulo~\ref{cap:practicas}) usa el conjunto \ingles{Breast Cancer Wisconsin}
+El capítulo~\ref{cap:practicas} usa el conjunto \ingles{Breast Cancer Wisconsin}
 \parencite{street1993}: mediciones de los núcleos celulares de 569 tumores de mama, 357 benignos
 (62.7\,\%) y 212 malignos (37.3\,\%).
 
@@ -105,13 +207,13 @@ Textura media & 17.91 (4.00) & 17.39 & 21.60 (3.78) & 21.46 \\
 Área media & 462.79 (134.29) & 458.40 & 978.38 (367.94) & 932.00 \\
 \bottomrule
 \end{tabular}
-\caption{Tres características de los núcleos según el diagnóstico (\script{cap11\_descriptiva.py}).}
+\caption{Tres características de los núcleos según el diagnóstico (\script{descriptiva.py}).}
 \label{tab:mama}
 \end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.94\linewidth]{figuras/cap11_radio.pdf}
+\includegraphics[width=.94\linewidth]{figuras/radio.pdf}
 \caption{Radio medio del núcleo. Izquierda, histograma; derecha, diagrama de caja: la línea blanca es la
 mediana, la caja va del percentil 25 al 75 y los círculos son valores extremos.}
 \end{figure}
@@ -131,6 +233,7 @@ diagnosticar.
 Una variable cualitativa & Barras, con el eje desde cero \\
 Una cuantitativa & Histograma o caja \\
 Una cuantitativa en varios grupos & Cajas lado a lado \\
+Dos cualitativas & Barras agrupadas, con porcentajes por grupo \\
 Dos cuantitativas & Dispersión \\
 Un cambio en el tiempo & Líneas \\
 \bottomrule
@@ -167,6 +270,10 @@ Calculen media, mediana y DE de cada una. ¿En cuál se separan más la media y 
   ¿Cuál representa mejor al grupo?
   \item Con la distribución de la figura~\ref{fig:normal}, ¿entre qué pesos está el 95\,\% central,
   aproximadamente? ¿Qué puntuación z tiene un bebé de 4100 g?
+  \item De 80 fumadores, 28 tienen tos crónica; de 120 no fumadores, 12. Arma la tabla de contingencia, calcula los porcentajes que
+  permiten comparar y escribe una frase de resultados.
+  \item Un municipio de 80\,000 habitantes tuvo 24 casos de una enfermedad y otro de 30\,000 tuvo 18. Calcula las tasas por 100\,000 y
+  compáralas.
   \item ¿Qué gráfica usarías para: (a) grupo sanguíneo; (b) IMC en hombres y mujeres; (c) casos de dengue
   por semana; (d) edad y presión sistólica?
 \end{ejs}

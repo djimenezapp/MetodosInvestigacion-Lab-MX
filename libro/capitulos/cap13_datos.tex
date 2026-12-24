@@ -1,0 +1,180 @@
+\chapter{Recopilar, procesar y organizar los datos}
+\label{cap:datos}
+\tema{3.2}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Convertir un cuestionario en una base de datos con su diccionario.
+  \item Detectar y corregir errores de captura sin alterar la información.
+  \item Decidir qué hacer con los datos faltantes.
+  \item Elegir una herramienta para sistematizar los datos.
+\end{itemize}
+\end{objetivos}
+
+\section{Del papel a la tabla}
+
+Entre el cuestionario contestado y la primera gráfica hay un trabajo poco vistoso del que depende todo lo demás. Un análisis
+perfecto de datos mal capturados da un resultado equivocado con mucha precisión.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[font=\sffamily\small,n/.style={rounded corners=3pt,text width=2.5cm,align=center,minimum height=1.1cm,text=white,fill=guinda}]
+  \foreach \t [count=\i] in {Recopilar,Codificar,Capturar,Limpiar,Organizar,Analizar} \node[n] (n\i) at (\i*3.1,0) {\t};
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,5} \draw[-{Stealth},thick,dorado] (n\i) -- (n\j);
+\end{tikzpicture}\end{adjustbox}
+\caption{El recorrido de los datos.}
+\end{figure}
+
+\section{Recopilar}
+
+Los datos pueden ser \textbf{primarios}, si los obtienes tú (encuesta, medición, entrevista), o \textbf{secundarios}, si ya
+existían (expedientes, Ensanut, INEGI). En los dos casos anota quién los tomó, cuándo, con qué instrumento y qué problemas hubo.
+Una bitácora de campo salva muchos estudios.
+
+\section{Codificar: el diccionario de datos}
+
+Antes de capturar se decide cómo se escribirá cada respuesta:
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{L{2.1cm}YL{2.4cm}L{4.4cm}}
+\toprule
+\cabeza Nombre & \sffamily\bfseries Significado & \sffamily\bfseries Tipo & \sffamily\bfseries Valores permitidos \\
+\midrule
+\texttt{folio} & Identificador de la participante & Texto & E001, E002\ldots{} sin repetir \\
+\texttt{edad} & Edad en años cumplidos & Numérica & 18 a 49 \\
+\texttt{escolaridad} & Último grado aprobado & Ordinal & 1 = primaria o menos; 2 = secundaria; 3 = media superior; 4 = superior \\
+\texttt{controles} & Consultas prenatales & Numérica & 0 a 15 \\
+\texttt{hierro} & ¿Toma hierro? & Sí/No & 0 = no; 1 = sí \\
+\texttt{hb} & Hemoglobina del tercer trimestre & Numérica, g/dL & 5.0 a 18.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Diccionario de datos de la práctica 3.}
+\label{tab:diccionario}
+\end{table}
+
+\section{Capturar: siete reglas para la base de datos}
+
+\begin{enumerate}
+  \item Una fila por unidad de análisis y una columna por variable.
+  \item Nombres cortos, sin acentos ni espacios: \texttt{edad}, \texttt{hb\_t3}, \texttt{n\_controles}.
+  \item Un solo tipo de dato por columna. Nada de ``12 aprox.''.
+  \item Los datos faltantes se dejan vacíos; no se usa 0 ni 999 sin documentarlo.
+  \item Un \concepto{diccionario de datos} con el nombre, el significado, las unidades y los valores.
+  \item Sin nombres: se usa un \textbf{folio}, y la lista que lo une con la identidad se guarda aparte.
+  \item El archivo original no se toca. Se trabaja sobre una copia y se registran los cambios.
+\end{enumerate}
+
+\section{Limpiar}
+
+\begin{ejemplo}[¿cuántos errores ves?]
+\centering\footnotesize
+\begin{tabular}{llllll}
+\toprule
+\textbf{folio} & \textbf{edad} & \textbf{escolaridad} & \textbf{controles} & \textbf{hierro} & \textbf{hb} \\
+\midrule
+E001 & 24 & 2 & 5 & 1 & 12.1 \\
+E002 & 242 & 3 & 4 & si & 11.4 \\
+E003 & 31 & Secundaria & 6 & 1 & 124 \\
+E003 & 31 & Secundaria & 6 & 1 & 124 \\
+E004 & 28 & 4 &  & 0 & 10,2 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright
+(1) Edad de 242: imposible. (2) ``si'' en vez de 1. (3) ``Secundaria'' en vez de 2. (4) Hemoglobina de 124: quizá está en g/L,
+es decir, 12.4 g/dL. (5) E003 está repetido. (6) Falta un dato en \texttt{controles}. (7) 10,2 con coma: el programa puede leerlo
+como texto.
+\end{ejemplo}
+
+Para revisar una base se buscan, en este orden:
+\begin{enumerate}
+  \item \textbf{Duplicados:} el mismo folio dos veces.
+  \item \textbf{Valores fuera de rango:} mínimo y máximo de cada variable.
+  \item \textbf{Categorías mal escritas:} la lista de valores distintos.
+  \item \textbf{Incongruencias:} menos de 18 años cuando el criterio de inclusión era 18 o más.
+  \item \textbf{Faltantes:} cuántos hay y en qué variables.
+\end{enumerate}
+
+La regla es simple: \textbf{cada corrección se comprueba con la fuente original}. Si la hoja dice 24, el 242 se corrige a 24. Si no
+se puede comprobar, el dato se deja vacío. Cambiarlo por ``lo que seguramente era'' es inventarlo. Todo se anota en una bitácora:
+folio, variable, valor anterior, valor nuevo, motivo.
+
+Para controlar la calidad de la captura, dos personas capturan por separado una parte de los cuestionarios y se comparan
+(\concepto{doble captura}).
+
+\section{Los datos faltantes}
+
+Primero hay que preguntarse \emph{por qué} faltan. Si se mojaron diez hojas al azar, se pierde precisión. Si las que no contestan son
+las pacientes con más problemas, hay un sesgo. Se informa siempre cuántos faltan en cada variable y con cuántos se hizo cada
+cálculo. Rellenar con el promedio parece inofensivo, pero reduce de manera artificial la variación.
+
+\section{Organizar}
+
+Con la base limpia se crean las variables que pide el análisis: \texttt{anemia} (1 si \texttt{hb} es menor de 11.0),
+\texttt{grupo\_edad}, \texttt{pocos\_controles} (1 si son menos de 3). Se guardan en columnas nuevas; las originales no se tocan.
+
+El resultado es la matriz de datos con la que se harán las tablas del capítulo~\ref{cap:descriptiva}.
+
+\section{Herramientas}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{3.3cm}YY}
+\toprule
+\cabeza Herramienta & \sffamily\bfseries Ventajas & \sffamily\bfseries Cuidados \\
+\midrule
+Microsoft Forms, Google Forms & Capturan solos y evitan errores de transcripción & Revisar quién tiene acceso a los datos \\
+Excel, Google Sheets & Casi todos los conocen; tablas dinámicas & Cambian formatos sin avisar; es fácil dañar una celda \\
+JASP, jamovi & Gratuitos, con menús, resultados claros & Hay que instalarlos \\
+SPSS & Muy usado en salud; mucha bibliografía & Requiere licencia \\
+Python, R & Gratuitos; todo queda escrito y se puede repetir & Hay que aprender a programar \\
+\bottomrule
+\end{tabularx}
+\caption{Herramientas para sistematizar datos.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{4.6cm}L{5.4cm}Y}
+\toprule
+\cabeza Quiero\ldots & \sffamily\bfseries Excel en español & \sffamily\bfseries Python (pandas) \\
+\midrule
+Contar los que toman hierro & \texttt{=CONTAR.SI(E2:E121,1)} & \texttt{(df.hierro==1).sum()} \\
+Media de hemoglobina & \texttt{=PROMEDIO(F2:F121)} & \texttt{df.hb.mean()} \\
+Desviación estándar & \texttt{=DESVEST.M(F2:F121)} & \texttt{df.hb.std()} \\
+Mediana & \texttt{=MEDIANA(F2:F121)} & \texttt{df.hb.median()} \\
+Cruzar dos variables & Insertar $>$ Tabla dinámica & \texttt{pd.crosstab(a, b)} \\
+\bottomrule
+\end{tabularx}
+\caption{Las operaciones básicas en dos herramientas.}
+\end{table}
+
+\begin{recuerda}
+Guarda tres archivos: el \textbf{original}, que nadie modifica; el \textbf{limpio}, con su bitácora, y el del \textbf{análisis}.
+Ponles fecha. ``Base final final ahora sí.xlsx'' no es un sistema.
+\end{recuerda}
+
+\begin{actividad}[detectives de datos]
+Con la base sucia de la práctica 3, los equipos compiten por encontrar todos los errores en 15 minutos. Gana quien, además de
+encontrarlos, explique cómo comprobaría cada corrección.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Qué contiene un diccionario de datos?
+  \item ¿Por qué no se debe corregir un dato por ``lo que seguramente era''?
+  \item ¿Qué diferencia hay entre datos primarios y secundarios?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Señala el problema: (a) una columna de peso con ``65 kg'', ``70'' y ``68.5 kilos''; (b) 999 en edad; (c) 40 filas para 38
+  pacientes; (d) ``M'', ``masc'' y ``Hombre'' en la misma columna.
+  \item Haz el diccionario de datos de cinco variables de tu proyecto.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item En tu encuesta, 30 de 100 personas no contestaron cuánto ganan. ¿Qué podría significar?
+\end{ejs}

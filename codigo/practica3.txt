@@ -1,0 +1,21 @@
+Filas en la base sucia: 122  limpia: 120
+  E008 edad 222 -> 22
+  E023 hierro si -> 1
+  E042 escolaridad Primaria -> 1
+  E059 hb 104 -> 10.4
+  E074 hb 12,1 -> 12.1
+  E097 controles 99 -> 10
+  duplicados: E034 E110
+Anemia: 34 de 120 28.3 %
+Edad: media 27.0 DE 6.1 mediana 26.0
+Hb: media 11.70 DE 1.03 mediana 11.8
+{1: 26, 2: 37, 3: 35, 4: 22}
+anemia   0   1  All
+hierro             
+0       22  17   39
+1       64  17   81
+All     86  34  120
+anemia     0     1
+hierro            
+0       56.4  43.6
+1       79.0  21.0

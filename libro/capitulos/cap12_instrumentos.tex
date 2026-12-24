@@ -1,12 +1,13 @@
-\chapter{Instrumentos y recolección de datos}
+\chapter{Ejecución: instrumentos y aplicación de la encuesta}
 \label{cap:instrumentos}
+\tema{3.1.2 y 3.1.3}
 
 \begin{objetivos}
 \begin{itemize}
   \item Distinguir validez de confiabilidad y saber cómo se evalúa cada una.
   \item Calcular e interpretar kappa, sensibilidad, especificidad y valores predictivos.
   \item Diseñar preguntas de cuestionario claras y neutras.
-  \item Organizar una base de datos lista para analizar.
+  \item Organizar la salida a campo.
 \end{itemize}
 \end{objetivos}
 
@@ -104,7 +105,7 @@ Total & 100 & 900 & 1000 \\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.8\linewidth]{figuras/cap08_vpp.pdf}
+\includegraphics[width=.8\linewidth]{figuras/vpp.pdf}
 \caption{El VPP de la misma prueba (sensibilidad de 80\,\%, especificidad de 95\,\%) cambia con la
 prevalencia.}
 \label{fig:vpp}
@@ -157,17 +158,19 @@ proceso deja varias lecciones:
 La \concepto{prueba piloto} se hace con 15 a 30 personas parecidas a las de la muestra, que no
 participarán en el estudio. Mide cuánto tarda, qué no se entiende y qué falta.
 
-\section{La base de datos}
+\section{La salida a campo}
 
-\begin{enumerate}
-  \item Una fila por unidad de análisis y una columna por variable.
-  \item Nombres cortos, sin acentos ni espacios: \texttt{edad}, \texttt{hb\_t3}, \texttt{n\_controles}.
-  \item Un solo tipo de dato por columna. Nada de ``12 aprox.''.
-  \item Los datos faltantes se dejan vacíos; no se usa 0 ni 999 sin documentarlo.
-  \item Un \concepto{diccionario de datos} con el nombre, el significado, las unidades y los valores.
-  \item Sin nombres: se usa un \textbf{folio}, y la lista que lo une con la identidad se guarda aparte.
-  \item El archivo original no se toca. Se trabaja sobre una copia y se registran los cambios.
-\end{enumerate}
+\begin{itemize}
+  \item \textbf{Antes:} dictamen del comité, permiso del lugar, encuestadores capacitados con el mismo guion, material completo y
+  folios asignados.
+  \item \textbf{Durante:} presentarse, explicar, obtener el consentimiento, leer las preguntas tal como están y no sugerir respuestas.
+  Revisar el cuestionario \emph{antes} de despedirse.
+  \item \textbf{Después:} contar los cuestionarios, anotar cuántas personas no aceptaron y por qué, guardar los originales bajo llave
+  y capturar pronto.
+\end{itemize}
+
+La \concepto{tasa de respuesta} es el número de personas que contestaron entre las que se invitó. Si invitaste a 200 y contestaron 150,
+es de 75\,\%. Informarla permite juzgar un posible sesgo.
 
 \begin{actividad}[cuestionario bajo ataque]
 Cada equipo redacta cinco preguntas sobre hábitos de sueño y las aplica a dos compañeros de otro

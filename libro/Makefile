@@ -11,7 +11,7 @@ all:
 	cp main.pdf $(PDF)
 
 figuras:
-	cd ../codigo && for f in cap*.py ejercicios.py; do python3 $$f > $${f%.py}.txt; done
+	cd ../codigo && for f in muestra medicion confusion descriptiva inferencia asociacion ejercicios practica3; do f=$$f.py; python3 $$f > $${f%.py}.txt; done
 
 clean:
 	rm -f main.aux main.log main.toc main.out main.bbl main.blg main.pdf

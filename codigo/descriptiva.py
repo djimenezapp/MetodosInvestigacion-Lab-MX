@@ -1,4 +1,4 @@
-"""Capítulo 11. Estadística descriptiva. Datos: Breast Cancer Wisconsin (scikit-learn)."""
+"""Estadística descriptiva. Datos: Breast Cancer Wisconsin (scikit-learn)."""
 import numpy as np, statistics as st
 from scipy.stats import norm
 from sklearn.datasets import load_breast_cancer
@@ -29,7 +29,7 @@ axs[0].set_xlabel("Radio medio del núcleo"); axs[0].set_ylabel("Número de tumo
 bp = axs[1].boxplot([ben, mal], widths=.55, patch_artist=True, medianprops=dict(color="white", lw=2), flierprops=dict(marker="o", ms=3, mec=GRIS))
 for p, c in zip(bp["boxes"], (VERDE, GUINDA)): p.set_facecolor(c); p.set_edgecolor(c)
 axs[1].set_xticks([1, 2], ["Benigno", "Maligno"]); axs[1].set_ylabel("Radio medio del núcleo")
-guardar(fig, "cap11_radio")
+guardar(fig, "radio")
 
 mu, s = 3100, 450
 print("P(peso<2500) si N(3100,450): %.3f" % norm.cdf(2500, mu, s))
@@ -44,4 +44,4 @@ for k, t in ((1, "68%"), (2, "95%"), (3, "99.7%")):
     ax.text(mu, h + y.max()*.02, t, ha="center")
 ax.set_xticks([mu+k*s for k in range(-3, 4)]); ax.set_yticks([]); ax.spines["left"].set_visible(False)
 ax.set_xlabel("Peso al nacer (g)")
-guardar(fig, "cap11_normal")
+guardar(fig, "normal")

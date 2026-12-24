@@ -1,32 +1,31 @@
 # MetodosInvestigacion-Lab-MX
 
-**Métodos de investigación en ciencias de la salud. Manual del alumno**
+**Metodología de la investigación y estadística I. Manual del alumno**
 Dr. Daniel Jiménez Alcantar · Escuela Nacional de Medicina y Homeopatía, IPN
 
-Manual de la unidad de aprendizaje *Métodos de Investigación*, construido a partir de las guías, prácticas, casos y actividades del curso.
+Manual para la unidad de aprendizaje *Metodología de la Investigación y Estadística I* (Médico Cirujano y Homeópata, tercer semestre). Sigue el [programa oficial](https://www.enmh.ipn.mx/assets/files/enmh/docs/Oferta_Educativa/mcyh/s3/metodologia-de-investigacion-y-estadistica-i.pdf) vigente desde agosto de 2024.
 
 📘 **Descarga el PDF:** [`pdf/Metodos_de_Investigacion_en_Salud.pdf`](pdf/Metodos_de_Investigacion_en_Salud.pdf)
 
-📓 **Práctica 1 en Colab:** [abrir el cuaderno](https://colab.research.google.com/github/djimenezapp/MetodosInvestigacion-Lab-MX/blob/main/codigo/practica1_cancer_mama.ipynb)
+📓 **Cuaderno de la práctica 3 en Colab:** [abrir](https://colab.research.google.com/github/djimenezapp/MetodosInvestigacion-Lab-MX/blob/main/codigo/practica_cancer_mama.ipynb)
 
 ## Contenido
 
 | Unidad | Capítulos |
 |---|---|
-| I. Planeación de la investigación | 1. La investigación científica en salud · 2. Del suceso al planteamiento del problema · 3. Búsqueda de información y marco teórico · 4. Justificación, objetivos e hipótesis |
-| II. Diseño del estudio | 5. Variables y su operacionalización · 6. Tipos de estudio · 7. Población, muestra y muestreo · 8. Instrumentos y recolección de datos · 9. Sesgos, confusión y causalidad · 10. Ética y normatividad |
-| III. Estadística aplicada | 11. Estadística descriptiva · 12. Inferencia · 13. Medidas de frecuencia, asociación e impacto |
-| IV. Integrar y comunicar | 14. El protocolo de investigación · 15. Comunicar los resultados |
-| Prácticas y evaluación | 16. Prácticas del curso · 17. Actividad integradora: el video · 18. Guía de estudio y examen de práctica |
-| Apéndices | A. Formatos para el protocolo · B. Glosario · C. Solucionario |
-
-Cada capítulo incluye objetivos, ejemplos clínicos, una actividad de clase, ejercicios y seis preguntas de autoevaluación.
+| I. Metodología de la investigación científica | 1. La metodología de la investigación científica (1.1) · 2. Etapas del proceso (1.2) · 3. Ética y normatividad (1.2.1) · 4. Tipos y formas de investigación (1.3) · 5. Planeación y planteamiento del problema (1.4) |
+| II. Estructura del protocolo de investigación | 6. Objetivos, hipótesis, justificación y trascendencia (2.1) · 7. Variables (2.1.4, 2.2.1) · 8. Muestra (2.2.2) · 9. Sesgos y confusión (2.2) · 10. Investigación documental y marco teórico (2.3) · 11. El protocolo (2.1, 2.2.3) |
+| III. Interpretación de los resultados | 12. Instrumentos y encuesta (3.1) · 13. Recopilar, procesar y organizar datos (3.2) · 14. Estadística descriptiva (3.3) · 15. Informe final (3.1, 3.4) |
+| Para profundizar | 16. Inferencia · 17. Medidas de asociación |
+| Prácticas y evaluación | 18. Prácticas 1, 2 y 3 · 19. Evidencias y evaluación por unidad · 20. Video de investigación · 21. Guía de estudio y examen de práctica |
+| Apéndices | A. Formatos · B. Glosario · C. Solucionario · D. Bibliografía oficial |
 
 ## Estructura
 
 ```
 libro/      LaTeX: main.tex, estilo.sty, capitulos/, evaluacion/, autoevaluacion/, apendices/, figuras/, referencias.bib
 codigo/     programas de Python que calculan los ejemplos y las figuras (la salida de cada uno está en el .txt)
+codigo/datos/   base simulada de la práctica 3 (sucia y limpia)
 pdf/        versión compilada
 ```
 
@@ -49,4 +48,4 @@ Los tumores de mama son datos reales (*Breast Cancer Wisconsin Diagnostic*, scik
 
 Texto y figuras: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
 
-Versión 0.1 (diciembre de 2026), en desarrollo.
+Versión 0.2 (diciembre de 2026), en desarrollo.

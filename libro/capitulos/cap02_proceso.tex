@@ -1,0 +1,138 @@
+\chapter{Etapas del proceso de investigación}
+\label{cap:proceso}
+\tema{1.2}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Describir las etapas del proceso de investigación y cómo se conectan.
+  \item Distinguir la investigación biomédica básica, la clínica y la de salud pública.
+  \item Explicar por qué la ética acompaña todas las etapas.
+\end{itemize}
+\end{objetivos}
+
+\section{El proceso de investigación}
+
+Investigar es recorrer un camino en el que cada paso depende del anterior. La
+figura~\ref{fig:proceso} lo resume, y es también el mapa de este libro.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[font=\sffamily\small,
+  p/.style={rounded corners=3pt,fill=guinda,text=white,minimum height=1.15cm,text width=2.7cm,align=center},
+  q/.style={p,fill=verde},r/.style={p,fill=ambar}]
+  \node[p] (a) {Captación del suceso};
+  \node[p,right=6mm of a] (b) {Planteamiento del problema};
+  \node[p,right=6mm of b] (c) {Marco teórico};
+  \node[p,right=6mm of c] (d) {Objetivos e hipótesis};
+  \node[q,below=9mm of d] (e) {Variables y tipo de estudio};
+  \node[q,left=6mm of e] (f) {Población y muestra};
+  \node[q,left=6mm of f] (g) {Instrumentos y ética};
+  \node[r,left=6mm of g] (h) {Recolección de datos};
+  \node[r,below=9mm of h] (i) {Análisis\\ estadístico};
+  \node[r,right=6mm of i] (j) {Interpretación};
+  \node[r,right=6mm of j] (k) {Comunicación};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i,i/j,j/k} \draw[-{Stealth},thick,dorado] (\x) -- (\y);
+  \draw[-{Stealth},thick,dashed,dorado] (k.east) -| ([xshift=6mm]e.east) |- node[pos=.25,right,align=left,color=gris,font=\sffamily\footnotesize] {nuevas\\preguntas} (d.east);
+\end{tikzpicture}\end{adjustbox}
+\caption{El proceso de investigación. En guinda, lo que se piensa; en verde, lo que se diseña;
+en ámbar, lo que se ejecuta, se analiza y se comunica.}
+\label{fig:proceso}
+\end{figure}
+
+Las etapas se agrupan en cuatro momentos, que son también los de tu proyecto del semestre:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.6cm}YL{4.2cm}}
+\toprule
+\cabeza Momento & \sffamily\bfseries Qué se hace & \sffamily\bfseries Qué se obtiene \\
+\midrule
+Conceptual & Captar el suceso, plantear el problema, revisar la literatura, definir objetivos e hipótesis & Pregunta de
+investigación \\
+Metodológico & Elegir el tipo de estudio, la muestra, las variables y los instrumentos; revisión ética & Protocolo \\
+Empírico & Recolectar, capturar y limpiar los datos & Base de datos \\
+Interpretativo & Analizar, discutir, concluir y comunicar & Informe final \\
+\bottomrule
+\end{tabularx}
+\caption{Los cuatro momentos de una investigación.}
+\end{table}
+
+El proceso rara vez avanza en línea recta. La prueba piloto puede obligar a cambiar el instrumento, y la literatura, a cambiar la
+pregunta. Lo que no se vale es cambiar la hipótesis \emph{después} de ver los resultados y presentarla como si siempre hubiera sido
+esa.
+
+\section{La investigación en la medicina y la biología}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.8cm}YY}
+\toprule
+\cabeza Área & \sffamily\bfseries Qué estudia & \sffamily\bfseries Ejemplo: diabetes \\
+\midrule
+Biomédica básica & Moléculas, células, tejidos y animales de laboratorio & ¿Cómo actúa la insulina en la célula? \\
+Clínica & Personas: diagnóstico, tratamiento, pronóstico & ¿Qué fármaco controla mejor la glucosa? \\
+Epidemiológica y de salud pública & Poblaciones y servicios & ¿Cuántos mexicanos tienen diabetes y quiénes no reciben atención? \\
+Social en salud & Creencias, cultura, organización & ¿Por qué se abandona el tratamiento? \\
+\bottomrule
+\end{tabularx}
+\caption{Áreas de la investigación en salud.}
+\end{table}
+
+Un resultado en células o en ratones es un comienzo, no una recomendación. La mayoría de los compuestos que parecen prometedores en
+el laboratorio nunca llega a ser un medicamento. Por eso existen las fases de los ensayos clínicos:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{lL{4.6cm}Y}
+\toprule
+\cabeza Fase & \sffamily\bfseries Participantes (aprox.) & \sffamily\bfseries Pregunta \\
+\midrule
+I & Decenas, muchas veces sanos & ¿Es seguro? ¿Qué dosis se tolera? \\
+II & De decenas a cientos de enfermos & ¿Parece funcionar? \\
+III & De cientos a miles & ¿Funciona mejor que lo que ya existe o que un placebo? \\
+IV & Población general, ya en venta & ¿Qué efectos raros o tardíos aparecen? \\
+\bottomrule
+\end{tabularx}
+\caption{Fases de los ensayos clínicos.}
+\end{table}
+
+\begin{clinica}[la misma vara para todos los tratamientos]
+Un fármaco nuevo, una planta medicinal, una cirugía o un medicamento homeopático se evalúan con las mismas reglas: un grupo de
+comparación, asignación al azar, cegamiento cuando sea posible, un desenlace medido igual para todos y un protocolo registrado
+\emph{antes} de empezar. Lo que cambia es la pregunta, no el rigor. Si te interesa investigar en homeopatía, este es el estándar que
+tu estudio tendrá que cumplir para que otros lo tomen en serio.
+\end{clinica}
+
+\section{La importancia de la ética}
+
+La ética no es una etapa: atraviesa todas. En la pregunta, porque debe valer la pena; en el diseño, porque un estudio mal hecho expone
+a personas para nada; en la recolección, por el consentimiento y la confidencialidad; en el análisis, porque los datos no se
+acomodan, y en la comunicación, porque se informa también lo que no salió como se esperaba. El capítulo~\ref{cap:etica} la desarrolla.
+
+\begin{recuerda}
+Un estudio que no puede responder su pregunta no es ``un ejercicio inofensivo'': les pidió tiempo, datos o sangre a personas a cambio
+de nada. La calidad metodológica es un requisito ético.
+\end{recuerda}
+
+\begin{actividad}[ordena el proceso]
+Cada equipo recibe, revueltas, doce tarjetas con las etapas y un estudio publicado. Ordenan las tarjetas y señalan en el artículo dónde
+aparece cada etapa. ¿Cuál no aparece? ¿Por qué?
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item Menciona los cuatro momentos de una investigación y qué se obtiene en cada uno.
+  \item ¿Qué diferencia hay entre investigación básica, clínica y epidemiológica?
+  \item ¿Qué se busca en un ensayo clínico de fase III?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Ordena: analizar los datos, plantear el problema, comité de ética, elegir la muestra, redactar el informe, recolectar datos.
+  \item Clasifica por área: (a) efecto de una molécula en células de hígado; (b) prevalencia de asma en Puebla; (c) comparación de dos
+  antihipertensivos; (d) creencias sobre las vacunas.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item Una nota dice: ``Científicos curan el cáncer en ratones''. ¿Qué le explicarías a un familiar?
+\end{ejs}

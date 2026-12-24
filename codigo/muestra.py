@@ -1,4 +1,4 @@
-"""Capítulo 7. Tamaño de muestra y sesgo del muestreo por conveniencia."""
+"""Tamaño de muestra y sesgo del muestreo por conveniencia."""
 from math import ceil, sqrt
 import numpy as np
 from scipy.stats import norm
@@ -47,4 +47,4 @@ ax.text(.10, top*.75, "Por conveniencia\n(solo consulta)", color=AMBAR)
 ax.text(.355, top*.55, "Al azar", color=VERDE)
 ax.set_xlabel("Prevalencia de anemia estimada en cada muestra (n = 300)"); ax.set_ylabel("Número de muestras")
 ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, 0))
-guardar(fig, "cap07_muestreo")
+guardar(fig, "muestreo")

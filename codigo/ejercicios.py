@@ -15,3 +15,5 @@ a, b, c, d = 24, 96, 15, 165; rr = (a/(a+b))/(c/(c+d)); s = sqrt(1/a-1/(a+b)+1/c
 print("13.4", a/(a+b), c/(c+d), rr, exp(log(rr)-z*s), exp(log(rr)+z*s))
 a, b, c, d = 50, 50, 25, 75; o = a*d/(b*c); s = sqrt(1/a+1/b+1/c+1/d); print("13.5", o, exp(log(o)-z*s), exp(log(o)+z*s))
 print("13.6 RRA", .10-.06, "RRR", (.10-.06)/.10, "NNT", 1/(.10-.06))
+print("14.5 tos: fumadores", 28/80, "no fumadores", 12/120); print("14.6 tasas", 24/80000*1e5, 18/30000*1e5)
+print("14 contingencia:", 18/100, 36/120, 36/54, 36/220, 54/220)
