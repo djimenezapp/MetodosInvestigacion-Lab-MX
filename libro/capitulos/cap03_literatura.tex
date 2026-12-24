@@ -1,0 +1,166 @@
+\chapter{Búsqueda de información y marco teórico}
+\label{cap:literatura}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Construir una estrategia de búsqueda con descriptores y operadores booleanos.
+  \item Elegir fuentes confiables y descartar las que no lo son.
+  \item Leer un artículo de forma crítica.
+  \item Redactar un marco teórico que argumente y citar sin plagiar.
+\end{itemize}
+\end{objetivos}
+
+\section{¿Para qué sirve el marco teórico?}
+
+El \concepto{marco teórico} no es una colección de resúmenes. Su trabajo es convencer al
+lector de tres cosas: que conoces lo que ya se sabe, que hay algo que no se sabe y que tu
+estudio ayudará a saberlo. Suele incluir un \textbf{marco conceptual} (las definiciones), los
+\textbf{antecedentes} (los estudios previos y sus resultados) y, si aplica, un \textbf{marco
+normativo} (guías y normas).
+
+\section{Dónde buscar}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{3.7cm}Y}
+\toprule
+\cabeza Fuente & \sffamily\bfseries Para qué sirve \\
+\midrule
+PubMed & Base biomédica de la Biblioteca Nacional de Medicina de EUA; gratuita, con descriptores MeSH \\
+SciELO, Redalyc, LILACS & Revistas de América Latina, muchas en español y de acceso abierto \\
+Biblioteca Cochrane & Revisiones sistemáticas de intervenciones \\
+OMS, OPS, CENETEC & Guías y recomendaciones \\
+Ensanut, INEGI, DGIS, boletín epidemiológico & Cifras oficiales de México \\
+Google Académico & Buscador amplio; útil para empezar, pero no filtra la calidad \\
+\bottomrule
+\end{tabularx}
+\caption{Fuentes de información en salud.}
+\end{table}
+
+Las bases de suscripción (Scopus, Web of Science, ClinicalKey y otras) se consultan a
+través de las bibliotecas del IPN; pregunta cuáles están vigentes. Un blog, un video o la
+respuesta de un chat no son fuentes para citar en un protocolo.
+
+\section{Cómo buscar: de la pregunta a la estrategia}
+
+Se parte de la pregunta PECO. Cada componente se traduce a \concepto{descriptores}, que son
+palabras normalizadas: \textbf{DeCS} en español y \textbf{MeSH} en inglés. Después se unen con
+\concepto{operadores booleanos}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+  \foreach \x/\t/\d in {0/AND/{las dos palabras},5/OR/{cualquiera de las dos},10/NOT/{la primera sin la segunda}}{
+    \begin{scope}[shift={(\x,0)}]
+      \ifnum\x=0 \begin{scope}\clip (0,0) circle (.9); \fill[dorado] (1,0) circle (.9);\end{scope}\fi
+      \ifnum\x=5 \fill[dorado] (0,0) circle (.9) (1,0) circle (.9); \begin{scope}\clip (0,0) circle (.9); \fill[dorado] (1,0) circle (.9);\end{scope}\fi
+      \ifnum\x=10 \fill[dorado] (0,0) circle (.9); \begin{scope}\clip (0,0) circle (.9); \fill[white] (1,0) circle (.9);\end{scope}\fi
+      \draw[guinda,thick] (0,0) circle (.9) (1,0) circle (.9);
+      \node[font=\sffamily\bfseries,color=guinda] at (.5,-1.25) {\t};
+      \node[color=gris] at (.5,-1.7) {\d};
+    \end{scope}}
+\end{tikzpicture}
+\caption{Operadores booleanos.}
+\end{figure}
+
+\begin{ejemplo}[anemia y control prenatal]
+\textbf{Pregunta:} en embarazadas (P), ¿tener pocos controles prenatales (E) se asocia con anemia (O)?
+
+\smallskip
+\textbf{Estrategia en PubMed:}
+
+\smallskip
+{\ttfamily\small ("Pregnancy"[Mesh] OR pregnan*[tiab]) AND ("Prenatal Care"[Mesh] OR "antenatal
+care"[tiab]) AND ("Anemia"[Mesh] OR anemia[tiab] OR anaemia[tiab])}
+
+\smallskip
+Dentro de cada componente se usa OR para sumar sinónimos; entre componentes se usa AND para
+cruzarlos. El asterisco recupera todas las terminaciones, y \texttt{[tiab]} busca en el
+título y el resumen.
+\end{ejemplo}
+
+Guarda la estrategia completa, la fecha y el número de resultados. Si más adelante haces una
+revisión sistemática, tendrás que informar cuántos artículos encontraste, cuántos excluiste
+y por qué, con el diagrama PRISMA \parencite{page2021}.
+
+\section{Leer con ojo crítico}
+
+Un artículo se lee en desorden. Primero el título y el resumen, para saber si te sirve;
+luego los métodos, porque ahí se decide si le crees; después las tablas y las figuras, y
+hasta el final la discusión. Hazle seis preguntas:
+
+\begin{enumerate}
+  \item ¿Cuál es la pregunta? ¿Está clara?
+  \item ¿Qué tipo de estudio es? ¿Es el adecuado para esa pregunta?
+  \item ¿A quiénes estudiaron? ¿Se parecen a mis pacientes?
+  \item ¿Cómo midieron? ¿Igual en todos?
+  \item ¿Qué tan grande es el resultado y con qué precisión (intervalo de confianza)?
+  \item ¿Qué otra explicación podría haber?
+\end{enumerate}
+
+Vacía lo que lees en una \concepto{matriz de literatura}: una fila por artículo y columnas de
+autor y año, país, diseño, muestra, resultado principal y limitaciones. Cuando la leas por
+columnas verás en qué coinciden los estudios y qué falta.
+
+\begin{clinica}[un hallazgo que contradice la intuición]
+En clase solemos suponer que hay más sobrepeso infantil cuando la madre estudió menos. En el
+análisis de la Ensanut 2020--2024 ocurrió lo contrario: los hijos de madres con licenciatura
+o más tuvieron mayores momios de sobrepeso u obesidad que los de madres con primaria o menos
+(RM 2.10; IC95\,\%: 1.60 a 2.76) \parencite{shamah2025}. Para eso se revisa la literatura:
+para que los datos corrijan lo que dábamos por hecho.
+\end{clinica}
+
+\section{Citar bien}
+
+Se cita todo dato, idea o frase que no sea tuya ni de conocimiento general. \concepto{Parafrasear}
+es explicar la idea con tus palabras y tu estructura; cambiar tres sinónimos sigue siendo
+plagio, aunque pongas la cita.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.2cm}YY}
+\toprule
+\cabeza & \sffamily\bfseries Vancouver & \sffamily\bfseries APA 7 \\
+\midrule
+En el texto & Número, por orden de aparición: ``la prevalencia fue de 36.6\,\% (1)'' & Autor y año: ``la prevalencia fue de 36.6\,\% (Shamah-Levy et al., 2025)'' \\
+En la lista & 1. Shamah-Levy T, Gaona-Pineda EB, Cuevas-Nasu L, et al. Prevalencia nacional y estatal de sobrepeso y obesidad en escolares y adolescentes en México y factores asociados. Salud Publica Mex. 2025;67:609-21. & Shamah-Levy, T., Gaona-Pineda, E. B., Cuevas-Nasu, L., \ldots{} (2025). Prevalencia nacional y estatal de sobrepeso y obesidad en escolares y adolescentes en México y factores asociados. \emph{Salud Pública de México, 67}, 609--621. \\
+Se usa en & Revistas médicas & Educación, psicología, ciencias sociales \\
+\bottomrule
+\end{tabularx}
+\caption{Los dos estilos que pedimos en el curso (en APA, la lista debe llevar a todos los
+autores cuando son 20 o menos).}
+\end{table}
+
+Usa un gestor como Zotero o Mendeley. Revisa siempre el resultado: el gestor copia los errores
+de la base de datos.
+
+\section{Inteligencia artificial en la revisión}
+
+Un asistente de IA puede ayudarte a encontrar sinónimos, a entender un método o a mejorar la
+redacción. Tiene un riesgo serio: puede \textbf{inventar referencias} que parecen reales, con
+autores, revista y DOI. La regla del curso es sencilla: no cites nada que no hayas abierto y
+leído, y declara qué herramienta usaste y para qué.
+
+\begin{actividad}[a la caza de la referencia falsa]
+El profesor entrega cinco referencias; dos no existen. Por equipos, búsquenlas en PubMed y
+por DOI, e identifiquen cuáles son falsas y qué detalle las delata.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Qué diferencia hay entre DeCS y MeSH?
+  \item ¿Cuándo se usa AND y cuándo OR en una búsqueda?
+  \item ¿Qué tres cosas debe lograr un marco teórico?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Construye una estrategia de búsqueda para: ``¿El uso de pantallas se asocia con
+  obesidad en escolares?''.
+  \item Elige un artículo de SciELO sobre tu tema y contesta las seis preguntas de lectura crítica.
+  \item Escribe la referencia de ese artículo en Vancouver y en APA 7.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿En qué te ha ayudado la IA al estudiar y en qué te ha engañado?
+\end{ejs}

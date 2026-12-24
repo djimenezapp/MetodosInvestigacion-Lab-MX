@@ -1,0 +1,169 @@
+\chapter{El protocolo de investigación}
+\label{cap:protocolo}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Reconocer las partes de un protocolo y qué debe contener cada una.
+  \item Escribir la sección de metodología sin omisiones.
+  \item Preparar un cronograma y un presupuesto realistas.
+  \item Revisar la congruencia de un protocolo completo.
+\end{itemize}
+\end{objetivos}
+
+\section{Qué es y para qué sirve}
+
+\begin{definicion}{Protocolo de investigación}
+Documento que describe de manera ordenada \concepto{qué} se va a investigar, \concepto{por qué},
+\concepto{cómo}, \concepto{con qué} recursos y \concepto{cuándo}, antes de realizar el estudio.
+\end{definicion}
+
+Es un contrato con el comité de ética, con tu asesor y contigo. Una buena prueba: si mañana no puedes continuar,
+¿otra persona podría hacer el estudio solo con leerlo?
+
+Se escribe \textbf{en futuro} (``se medirá''); el informe final, en pasado (``se midió'').
+
+\section{Las partes}
+
+\begin{longtable}{L{4cm}L{9.4cm}l}
+\toprule
+\cabeza Sección & \sffamily\bfseries Qué debe tener & \sffamily\bfseries Cap. \\
+\midrule
+\endhead
+Título & Variables, población, lugar y año; 15 a 20 palabras & \ref{cap:objetivos} \\
+Resumen & Problema, objetivo, método y análisis, en 250 palabras & \ref{cap:comunicar} \\
+Marco teórico & Conceptos, antecedentes y vacío de conocimiento & \ref{cap:literatura} \\
+Planteamiento y pregunta & De lo general a lo particular; pregunta PICO o PECO & \ref{cap:planteamiento} \\
+Justificación & Magnitud, trascendencia, vulnerabilidad, factibilidad & \ref{cap:objetivos} \\
+Objetivos e hipótesis & Uno general y tres a cinco específicos & \ref{cap:objetivos} \\
+Tipo de estudio & Los cuatro ejes: intervención, comparación, tiempo y unidad & \ref{cap:tipos} \\
+Población y muestra & Criterios, muestreo y cálculo del tamaño & \ref{cap:muestra} \\
+Variables & Tabla de operacionalización & \ref{cap:variables} \\
+Instrumentos y procedimiento & Quién mide, con qué, cuándo; prueba piloto & \ref{cap:instrumentos} \\
+Control de sesgos & Qué puede fallar y qué se hará & \ref{cap:sesgos} \\
+Plan de análisis & Qué prueba para qué objetivo; programa y versión & \ref{cap:descriptiva}--\ref{cap:asociacion} \\
+Aspectos éticos & Riesgo, consentimiento, confidencialidad, comité & \ref{cap:etica} \\
+Recursos y cronograma & Personas, materiales, costos y fechas & \ref{cap:protocolo} \\
+Referencias y anexos & Vancouver o APA 7; instrumento y consentimiento & \ref{cap:literatura} \\
+\bottomrule
+\caption{Partes del protocolo y capítulo donde se explica cada una.}
+\end{longtable}
+
+\section{El plan de análisis}
+
+Es la parte que más se descuida. No basta con ``se usará SPSS''. Se escribe objetivo por objetivo:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{4.8cm}Y}
+\toprule
+\cabeza Objetivo específico & \sffamily\bfseries Análisis \\
+\midrule
+Estimar la prevalencia de anemia & Proporción con IC95\,\% \\
+Describir a las participantes & Media (DE) o mediana (RIC); frecuencias y porcentajes \\
+Comparar la anemia según los controles & Ji cuadrada (o Fisher); razón de prevalencias con IC95\,\% \\
+Estimar la asociación ajustada & Regresión logística con edad, escolaridad y consumo de hierro \\
+\bottomrule
+\end{tabularx}
+\caption{Cada objetivo tiene su análisis.}
+\end{table}
+
+\section{El cronograma}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[font=\sffamily\footnotesize,x=1.05cm,y=.62cm]
+  \foreach \m [count=\i] in {Ene,Feb,Mar,Abr,May,Jun,Jul,Ago} \node[color=gris] at (\i-.5,.55) {\m};
+  \foreach \t/\a/\b/\c [count=\i] in {Revisión de literatura/0/2/guinda,Redacción del protocolo/1/2.5/guinda,Comité de ética/2.5/4/ambar,Prueba piloto/4/4.5/verde,Recolección de datos/4.5/6.5/verde,Captura y limpieza/5/7/verde,Análisis/6.5/7.5/dorado,Redacción y presentación/7/8/dorado}{
+    \node[anchor=east] at (-.15,-\i+.45) {\t};
+    \fill[guindaclaro] (0,-\i+.1) rectangle (8,-\i+.8);
+    \fill[\c] (\a,-\i+.1) rectangle (\b,-\i+.8);}
+  \foreach \i in {0,...,8} \draw[white,line width=.6pt] (\i,.2) -- (\i,-7.95);
+\end{tikzpicture}\end{adjustbox}
+\caption{Cronograma (diagrama de Gantt) de un proyecto de ocho meses.}
+\end{figure}
+
+El comité puede tardar semanas y pedir cambios. No se recolecta \textbf{ni un dato} antes de su dictamen.
+
+\section{Un protocolo en miniatura}
+
+\begin{caso}{controles prenatales y anemia en el tercer trimestre}
+\small
+\textbf{Título.} Asociación entre el número de controles prenatales y la anemia en el tercer trimestre en embarazadas
+de tres centros de salud, 2026.
+
+\smallskip
+\textbf{Problema.} La anemia en el embarazo se asocia con desenlaces adversos para la madre y el bebé. En los tres
+centros de salud se percibe un aumento, pero no se ha medido, y se desconoce si se relaciona con la asistencia al
+control prenatal.
+
+\smallskip
+\textbf{Pregunta.} ¿Se asocia tener menos de tres controles prenatales con la anemia en el tercer trimestre en las
+embarazadas atendidas en tres centros de salud durante 2026?
+
+\smallskip
+\textbf{Hipótesis.} La prevalencia de anemia será mayor en quienes tuvieron menos de tres controles.
+
+\smallskip
+\textbf{Diseño.} Observacional, analítico, transversal, con datos de expedientes y un cuestionario breve.
+
+\smallskip
+\textbf{Población y muestra.} 800 embarazadas atendidas al año. Muestra de 257 ($p=0.30$, $d=0.05$, confianza de 95\,\%,
+10\,\% de pérdidas), por muestreo aleatorio simple a partir del registro.
+
+\smallskip
+\textbf{Criterios.} Inclusión: 28 semanas o más, 18 años o más, biometría hemática del trimestre. Exclusión: enfermedad
+hematológica o transfusión reciente. Eliminación: retiro del consentimiento o expediente incompleto.
+
+\smallskip
+\textbf{Variables.} Dependiente: anemia. Independiente: número de controles. Covariables: edad, escolaridad, consumo de
+hierro, paridad (tabla~\ref{tab:operacional}).
+
+\smallskip
+\textbf{Sesgos.} Quienes nunca acuden no están en el registro: se declara como limitación. Se usará el mismo laboratorio y
+se revisarán por duplicado 10\,\% de los expedientes para calcular kappa.
+
+\smallskip
+\textbf{Ética.} El equipo propone la categoría de riesgo mínimo y el comité la confirma. Consentimiento por escrito. A toda
+mujer con anemia se le avisará y se le canalizará para tratamiento.
+\end{caso}
+
+¿Ves un punto débil? El tamaño de muestra se calculó para \emph{estimar la prevalencia}, pero la pregunta es de
+\emph{asociación}. Habría que comprobar que 257 basten para comparar los grupos. Si solo 40 mujeres tuvieron menos
+de tres controles, probablemente no. Es la clase de detalle que un buen revisor encuentra.
+
+\section{Errores que regresan un protocolo}
+
+\begin{enumerate}
+  \item El título promete ``causas'' o ``efecto'' y el estudio es transversal.
+  \item La pregunta, el objetivo y la hipótesis hablan de cosas distintas.
+  \item El tamaño de muestra es ``100, por conveniencia'', sin justificación.
+  \item Las variables no tienen definición operacional.
+  \item Los criterios de exclusión son el negativo de los de inclusión.
+  \item El plan de análisis solo menciona el programa.
+  \item Los aspectos éticos se resuelven con ``se respetará la Declaración de Helsinki''.
+  \item Hay referencias en la lista que nadie cita, o al revés.
+\end{enumerate}
+
+\begin{actividad}[revisión por pares]
+Intercambien protocolos entre equipos. Usen la lista de verificación del apéndice~\ref{ap:formatos}. Cada observación
+debe decir dónde está el problema y proponer una solución. El equipo autor responde por escrito qué cambió y qué no,
+y por qué.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Qué es un protocolo y por qué es importante en salud materna?
+  \item ¿En qué tiempo verbal se redacta y por qué?
+  \item ¿Qué debe decir un buen plan de análisis?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Escribe un protocolo en miniatura, de una página, con tu tema.
+  \item Encuentra tres errores: ``Causas de la obesidad. Objetivo: conocer la obesidad en la escuela. Muestra: 50 alumnos.
+  Exclusión: no ser alumno. Análisis: Excel''.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Qué parte de tu protocolo te costó más trabajo? ¿Qué dice eso de tu pregunta?
+\end{ejs}

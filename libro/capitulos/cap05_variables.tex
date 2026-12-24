@@ -1,0 +1,156 @@
+\chapter{Variables y su operacionalización}
+\label{cap:variables}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Definir variable y clasificarla por su naturaleza, su escala y su papel en el estudio.
+  \item Construir una tabla de operacionalización.
+  \item Reconocer qué análisis permite cada escala.
+\end{itemize}
+\end{objetivos}
+
+\section{Qué es una variable}
+
+\begin{definicion}{Variable}
+Característica que puede tomar \concepto{valores distintos} entre las personas o en el
+tiempo, y que se puede \concepto{medir u observar}.
+\end{definicion}
+
+El peso, el sexo, el dolor y el número de hijos son variables. Si en tu estudio solo hay
+mujeres, el sexo deja de ser una variable: es una \textbf{constante}.
+
+\section{Según su naturaleza y su escala}
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[font=\sffamily\small,
+  n/.style={rounded corners=3pt,text width=3.4cm,align=center,minimum height=1cm},
+  h/.style={n,fill=doradoclaro,draw=dorado,text width=3.3cm}]
+  \node[n,fill=guinda,text=white] (v) at (0,0) {\bfseries Variable};
+  \node[n,fill=verde,text=white] (q) at (-4,-1.7) {Cualitativa\\ (categorías)};
+  \node[n,fill=ambar,text=white] (c) at (4,-1.7) {Cuantitativa\\ (números)};
+  \node[h] (n1) at (-6,-3.9) {\textbf{Nominal}\\ sin orden\\ \footnotesize grupo sanguíneo};
+  \node[h] (n2) at (-2,-3.9) {\textbf{Ordinal}\\ con orden\\ \footnotesize dolor leve, moderado, intenso};
+  \node[h] (n3) at (2,-3.9) {\textbf{Discreta}\\ se cuenta\\ \footnotesize número de partos};
+  \node[h] (n4) at (6,-3.9) {\textbf{Continua}\\ se mide\\ \footnotesize hemoglobina};
+  \foreach \a/\b in {v/q,v/c,q/n1,q/n2,c/n3,c/n4} \draw[thick,gris] (\a.south) -- (\b.north);
+\end{tikzpicture}\end{adjustbox}
+\caption{Clasificación de las variables por su naturaleza.}
+\end{figure}
+
+Las cuantitativas se dividen además por su escala. En la \textbf{escala de intervalo} el cero es
+arbitrario (la temperatura en °C: 40 °C no es ``el doble de caliente'' que 20 °C). En la
+\textbf{escala de razón} el cero significa ausencia (peso, edad, glucosa): 80 kg sí es el doble
+de 40 kg.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2cm}L{3.6cm}YY}
+\toprule
+\cabeza Escala & \sffamily\bfseries Qué permite & \sffamily\bfseries Resumen adecuado & \sffamily\bfseries Gráfica \\
+\midrule
+Nominal & Igual o diferente & Frecuencia, porcentaje, moda & Barras \\
+Ordinal & Además, mayor o menor & Lo anterior, mediana y cuartiles & Barras ordenadas \\
+Intervalo & Además, distancia & Media y desviación estándar, o mediana & Histograma, caja \\
+Razón & Además, cociente & Lo anterior y coeficiente de variación & Histograma, caja \\
+\bottomrule
+\end{tabularx}
+\caption{Cada escala permite todo lo de la anterior y algo más.}
+\label{tab:escalas}
+\end{table}
+
+\begin{recuerda}
+Un número no siempre es una cantidad. Si codificas 1~=~soltera, 2~=~casada y 3~=~unión libre,
+la media de 1.8 no significa nada. Siempre se puede pasar de continua a categorías; de
+categorías a continua, no. Por eso, \textbf{registra el valor exacto} (edad en años, no
+``20 a 30'').
+\end{recuerda}
+
+\section{Según su papel en el estudio}
+
+\begin{itemize}
+  \item \textbf{Dependiente (desenlace):} lo que quieres explicar. Ej.: anemia.
+  \item \textbf{Independiente (exposición):} lo que podría explicarlo. Ej.: número de controles.
+  \item \textbf{Confusora:} se relaciona con la exposición y con el desenlace, y puede crear una
+  asociación engañosa. Ej.: la pobreza se asocia con menos controles y con peor alimentación.
+  \item \textbf{Mediadora:} está en el camino entre las dos. Ej.: más controles $\rightarrow$ se
+  receta hierro $\rightarrow$ menos anemia.
+  \item \textbf{Modificadora de efecto:} cambia la fuerza de la relación. Ej.: el control protege
+  más a las adolescentes que a las adultas.
+\end{itemize}
+
+El papel depende de la pregunta, no de la variable. La anemia es dependiente si preguntas qué
+la causa, e independiente si preguntas si provoca bajo peso al nacer.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\small,n/.style={rounded corners=3pt,minimum height=.9cm,text width=3.1cm,align=center,text=white}]
+  \node[n,fill=guinda] (e) at (0,0) {Pocos controles\\ \footnotesize independiente};
+  \node[n,fill=guinda] (m) at (5,0) {No recibe hierro\\ \footnotesize mediadora};
+  \node[n,fill=guinda] (d) at (10,0) {Anemia\\ \footnotesize dependiente};
+  \node[n,fill=ambar] (c) at (5,1.9) {Pobreza\\ \footnotesize confusora};
+  \draw[-{Stealth},thick] (e) -- (m); \draw[-{Stealth},thick] (m) -- (d);
+  \draw[-{Stealth},thick,ambar] (c) -- (e); \draw[-{Stealth},thick,ambar] (c) -- (d);
+\end{tikzpicture}
+\caption{Papeles de las variables en el estudio de anemia.}
+\label{fig:papeles}
+\end{figure}
+
+\section{Operacionalizar: de la idea al dato}
+
+``Anemia'', ``apego al tratamiento'' o ``nivel socioeconómico'' son conceptos. Para medirlos hay
+que decir exactamente cómo. \concepto{Operacionalizar} es convertir un concepto en algo que
+dos personas distintas registrarían igual.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{L{1.9cm}L{2.7cm}YL{2.1cm}L{2.4cm}}
+\toprule
+\cabeza Variable & \sffamily\bfseries Definición conceptual & \sffamily\bfseries Definición operacional & \sffamily\bfseries Tipo y escala & \sffamily\bfseries Valores \\
+\midrule
+Anemia (dependiente) & Concentración de hemoglobina menor que la normal & Hemoglobina en biometría hemática menor de 11.0 g/dL en el primer o tercer trimestre, o de 10.5 g/dL en el segundo \parencite{oms2024}, ajustada por altitud & Cualitativa nominal & 0 = no; 1 = sí \\
+Hemoglobina & Proteína que transporta oxígeno & Valor de la última biometría del tercer trimestre & Cuantitativa continua, de razón & g/dL, un decimal \\
+Controles prenatales & Consultas de vigilancia del embarazo & Número de consultas registradas en el expediente hasta la semana 36 & Cuantitativa discreta, de razón & 0, 1, 2\ldots \\
+Escolaridad & Grado máximo de estudios & Último grado aprobado que refiere la paciente & Cualitativa ordinal & 0 = ninguna; 1 = primaria; 2 = secundaria; 3 = media superior; 4 = superior \\
+\bottomrule
+\end{tabularx}
+\caption{Operacionalización de variables del estudio de anemia.}
+\label{tab:operacional}
+\end{table}
+
+El detalle de la altitud importa: en la Ciudad de México la hemoglobina normal es más alta que
+a nivel del mar. Un punto de corte sin ajustar dejaría pasar casos. Ese tipo de decisiones
+es lo que debe quedar escrito en la definición operacional.
+
+\begin{clinica}[¿qué es ``apego al tratamiento''?]
+Un equipo lo define como ``toma sus medicinas''; otro, como ``tomó al menos el 80\,\% de las
+tabletas de los últimos 30 días, por conteo''. El primero encontrará casi 100\,\% de apego. El
+segundo encontrará la realidad.
+\end{clinica}
+
+\begin{actividad}[mide lo invisible]
+Cada equipo recibe un concepto: estrés, dolor, sedentarismo, calidad del sueño, satisfacción
+del paciente. En diez minutos debe escribir su definición operacional. Después, otro equipo la
+usa para ``medir'' a tres compañeros. Si dos observadores obtienen valores distintos, hay que
+corregirla.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item Define variable dependiente e independiente con un ejemplo de anemia en el embarazo.
+  \item ¿Cuál es la diferencia entre una variable confusora y una mediadora?
+  \item ¿Qué es operacionalizar una variable?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Clasifica por naturaleza y escala: (a) presión arterial sistólica; (b) estadio del
+  cáncer; (c) religión; (d) número de cigarros al día; (e) temperatura en °C; (f) escala de Apgar.
+  \item Operacionaliza ``obesidad infantil'' y ``tiempo de pantalla''.
+  \item En un estudio sobre café y cáncer de pulmón, ¿qué papel tiene el tabaquismo?
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Qué se pierde cuando registras ``fuma: sí o no'' en lugar de cigarros por día y años
+  de fumar?
+\end{ejs}

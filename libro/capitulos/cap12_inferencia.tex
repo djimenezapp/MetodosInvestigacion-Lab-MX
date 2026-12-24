@@ -1,0 +1,204 @@
+\chapter{Inferencia: intervalos y pruebas de hipótesis}
+\label{cap:inferencia}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Interpretar un intervalo de confianza.
+  \item Seguir los pasos de una prueba de hipótesis.
+  \item Explicar qué es y qué no es el valor p.
+  \item Elegir la prueba estadística según las variables y el diseño.
+\end{itemize}
+\end{objetivos}
+
+\section{El error estándar y el intervalo de confianza}
+
+Si repites tu estudio con otras 240 embarazadas, el resultado cambiará un poco. El \concepto{error
+estándar} (EE) mide cuánto varía ese resultado de muestra a muestra. No lo confundas con la DE: la
+desviación estándar habla de las \emph{personas}; el error estándar, de la \emph{estimación}.
+
+\begin{ejemplo}[prevalencia de anemia]
+En 240 embarazadas hay 72 con anemia: $\hat p=72/240=0.30$.
+\[
+EE=\sqrt{\frac{0.30\times0.70}{240}}=0.0296,\qquad
+IC_{95\%}=0.30\pm1.96\times0.0296=(0.242,\ 0.358).
+\]
+La prevalencia fue de 30\,\% (IC95\,\%: 24.2 a 35.8).
+\end{ejemplo}
+
+Para una media, $EE=s/\sqrt n$. Con 100 recién nacidos, media de 3100 g y DE de 450 g: $EE=45$ g y el
+intervalo va de 3012 a 3188 g.
+
+¿Qué significa ``95\,\% de confianza''? Que si repitieras el estudio muchas veces, alrededor de 95 de cada
+100 intervalos contendrían el valor verdadero (figura~\ref{fig:ic}). El tuyo puede ser de los que
+aciertan o de los que no, y no hay forma de saberlo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.86\linewidth]{figuras/cap12_intervalos.pdf}
+\caption{Cincuenta estudios simulados de una población con prevalencia de 30\,\%. En guinda, los dos
+intervalos que no la contienen.}
+\label{fig:ic}
+\end{figure}
+
+\section{La prueba de hipótesis, paso a paso}
+
+\begin{enumerate}
+  \item \textbf{Plantear} $H_0$ (no hay diferencia) y $H_1$ (sí la hay).
+  \item \textbf{Fijar} el nivel de significancia, $\alpha$, casi siempre 0.05, antes de ver los datos.
+  \item \textbf{Elegir} la prueba y comprobar sus condiciones.
+  \item \textbf{Calcular} el estadístico y el valor p.
+  \item \textbf{Decidir:} si $p<\alpha$, se rechaza $H_0$; si no, \emph{no se rechaza}.
+  \item \textbf{Interpretar} en términos clínicos, con el tamaño del efecto y su intervalo.
+\end{enumerate}
+
+\begin{ejemplo}[¿tomar hierro se asocia con menos anemia?]
+En una muestra ficticia de 220 embarazadas:
+
+\smallskip
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{Anemia} & \textbf{Sin anemia} & \textbf{Total} & \textbf{Prevalencia} \\
+\midrule
+Toma hierro & 18 & 82 & 100 & 18\,\% \\
+No toma & 36 & 84 & 120 & 30\,\% \\
+Total & 54 & 166 & 220 & \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright
+\textbf{1.} $H_0$: la prevalencia es igual en ambos grupos. $H_1$: es distinta. \textbf{2.} $\alpha=0.05$.
+\textbf{3.} Dos variables cualitativas: ji cuadrada. Los valores \emph{esperados} si no hubiera asociación
+son (total del renglón $\times$ total de la columna) / total general; por ejemplo,
+$100\times54/220=24.55$. Los cuatro son 24.55, 75.45, 29.45 y 90.55, todos mayores que 5.
+
+\smallskip
+\textbf{4.}
+\[
+\chi^2=\sum\frac{(O-E)^2}{E}=\frac{(18-24.55)^2}{24.55}+\cdots=4.24,\quad gl=1,\quad p=0.039 .
+\]
+\textbf{5.} Como $0.039<0.05$, se rechaza $H_0$. \textbf{6.} La prevalencia fue 12 puntos menor en quienes
+toman hierro. El estudio es transversal, así que decimos que \emph{se asocia}, no que el hierro lo causó.
+\end{ejemplo}
+
+\section{El valor p: qué es y qué no es}
+
+\begin{definicion}{Valor p}
+Probabilidad de obtener un resultado \concepto{tan extremo como el observado, o más}, \concepto{si la
+hipótesis nula fuera cierta} (y se cumplieran los supuestos de la prueba).
+\end{definicion}
+
+La Asociación Estadounidense de Estadística publicó en 2016 una declaración contra su mal uso
+\parencite{wasserstein2016}. Los errores más comunes:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{YY}
+\toprule
+\cabeza Se dice\ldots & \sffamily\bfseries En realidad\ldots \\
+\midrule
+``$p=0.03$: hay 3\,\% de probabilidad de que $H_0$ sea cierta'' & p se calcula \emph{suponiendo} que $H_0$ es cierta \\
+``$p=0.20$: no hay diferencia'' & No hubo evidencia suficiente; ausencia de evidencia no es evidencia de ausencia \parencite{altman1995} \\
+``$p=0.001$: el efecto es muy grande'' & Un efecto mínimo da una p pequeña si la muestra es enorme \\
+``$p=0.049$ funciona y $p=0.051$ no'' & La evidencia es prácticamente la misma \\
+\bottomrule
+\end{tabularx}
+\caption{Malas interpretaciones del valor p.}
+\end{table}
+
+\begin{clinica}[significativo no es importante]
+Un fármaco baja la presión \textbf{1 mmHg} más que el placebo (DE de 12). Con 50 pacientes por grupo, $p=0.68$.
+Con 500, $p=0.19$. Con 5000, $p<0.001$. El fármaco es el mismo e igual de inútil. Pregunta siempre cuánto
+cambió, no solo si fue significativo.
+\end{clinica}
+
+\section{Dos formas de fallar}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{3.5cm}YY}
+\toprule
+\cabeza & \sffamily\bfseries $H_0$ es cierta (no hay diferencia) & \sffamily\bfseries $H_0$ es falsa (sí hay) \\
+\midrule
+Rechazo $H_0$ & \textbf{Error tipo I} ($\alpha$): falsa alarma & Acierto (potencia, $1-\beta$) \\
+No rechazo $H_0$ & Acierto & \textbf{Error tipo II} ($\beta$): se me escapó \\
+\bottomrule
+\end{tabularx}
+\caption{Errores de una prueba de hipótesis.}
+\end{table}
+
+Si haces 20 pruebas independientes con $\alpha=0.05$ y nada es cierto, la probabilidad de que al menos una
+salga ``significativa'' es $1-0.95^{20}=64\,\%$. Por eso el análisis principal se decide en el protocolo.
+
+\section{¿Qué prueba uso?}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{4.6cm}YY}
+\toprule
+\cabeza Quiero\ldots & \sffamily\bfseries Paramétrica & \sffamily\bfseries No paramétrica o alternativa \\
+\midrule
+Comparar 2 medias, grupos distintos & t de Student (Welch si las varianzas difieren) & U de Mann-Whitney \\
+Comparar antes y después & t pareada & Wilcoxon de rangos con signo \\
+Comparar 3 o más medias & ANOVA & Kruskal-Wallis \\
+Asociar 2 cualitativas & --- & Ji cuadrada; Fisher si los esperados son pequeños \\
+Dos cualitativas, antes y después & --- & McNemar \\
+Relacionar 2 cuantitativas & Correlación de Pearson & Correlación de Spearman \\
+Desenlace sí/no con varias variables & Regresión logística & --- \\
+Desenlace continuo con varias variables & Regresión lineal & --- \\
+Tiempo hasta un evento & Regresión de Cox & Kaplan-Meier y log-rank \\
+\bottomrule
+\end{tabularx}
+\caption{Guía para elegir la prueba.}
+\label{tab:pruebas}
+\end{table}
+
+\subsection{Prueba exacta de Fisher}
+La ji cuadrada es una aproximación. Si en una tabla de $2\times2$ algún valor \emph{esperado} (no el
+observado) es menor de 5, se usa la \concepto{prueba exacta de Fisher}. Ejemplo: mejora 1 de 10 con un
+tratamiento y 6 de 10 con otro. Los esperados son 3.5 y 6.5, y Fisher da $p=0.057$. Para tablas más grandes
+existe su extensión, la prueba de Fisher-Freeman-Halton.
+
+\subsection{Una t con datos reales}
+En los tumores de la tabla~\ref{tab:mama}, el radio medio es de 17.46 en los malignos y de 12.15 en los
+benignos. Con la t de Welch: diferencia de 5.32 (IC95\,\%: 4.85 a 5.79), $t=22.2$, $p<0.001$. Nota cómo se
+informa: la diferencia, su intervalo y la p. Y nunca se escribe $p=0.000$: es $p<0.001$.
+
+\subsection{Análisis multivariado}
+Cuando quieres saber si los controles se asocian con la anemia \emph{una vez tomadas en cuenta} la edad y la
+escolaridad, se usa un modelo de regresión. Da una razón de momios \textbf{cruda} (sin ajustar) y una
+\textbf{ajustada}. Si cambian mucho, había confusión. Como guía práctica, se procura tener unos 10 eventos
+por cada variable del modelo.
+
+\begin{recuerda}
+El intervalo de confianza da más información que la p: dice el tamaño, la precisión y también si es
+significativo. Si el IC95\,\% de una \emph{diferencia} contiene el 0, o el de una \emph{razón} contiene el 1,
+no hay significancia al 5\,\%.
+\end{recuerda}
+
+\begin{actividad}[¿la moneda está cargada?]
+Cada equipo lanza una moneda 20 veces y cuenta las caras. ¿Con cuántas caras empezarían a sospechar?
+Discutan: ¿cuál es $H_0$?, ¿qué sería un error tipo I? Es probable que algún equipo obtenga un resultado
+``raro'' con una moneda normal.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item Enumera los pasos de una prueba de hipótesis.
+  \item ¿Qué diferencia hay entre desviación estándar y error estándar?
+  \item ¿Qué es un error tipo II y cómo se reduce?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item En 180 adultos hay 45 con hipertensión. Calcula la prevalencia y su IC95\,\%.
+  \item En un grupo se infectan 15 de 100 heridas y en otro 30 de 100. Aplica la ji cuadrada e interpreta.
+  \item Elige la prueba: (a) glucosa antes y después de una dieta; (b) tabaquismo (sí/no) y EPOC (sí/no) en
+  300 personas; (c) días de estancia, muy asimétricos, en dos hospitales; (d) IMC en cuatro escuelas.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item Un estudio con 12 pacientes concluye que ``no hay diferencia ($p=0.15$)''. ¿Qué le preguntarías
+  al autor?
+\end{ejs}

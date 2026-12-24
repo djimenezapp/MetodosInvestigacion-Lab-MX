@@ -1,0 +1,13 @@
+Proporción p=0.30, d=0.05: 322.7 -> 323
+Con población finita N=800: 230.1 -> 231
+Con 10% de pérdidas: 257
+p=0.50, d=0.05: 385
+  precisión 0.1 -> 81
+  precisión 0.05 -> 323
+  precisión 0.03 -> 897
+  precisión 0.02 -> 2017
+Dos proporciones 0.35 vs 0.20, potencia 80%: 138 por grupo
+Dos proporciones 0.35 vs 0.20, potencia 90%: 185 por grupo
+Dos medias, sd=500 g, dif=150 g: 175 por grupo
+Prevalencia real: 0.304  entre las que acuden: 0.201
+Media de 2000 muestras al azar: 0.304  por conveniencia: 0.2

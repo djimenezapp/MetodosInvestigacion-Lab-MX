@@ -1,0 +1,14 @@
+Cohorte (anemia y bajo peso al nacer):
+riesgos 0.150 / 0.050 | RR 3.00 (1.75 a 5.15) | OR 3.35 (1.85 a 6.07) | DR 0.100 (0.046 a 0.154) | FAE 0.667
+Casos y controles (humo de leña y EPOC):
+riesgos 0.600 / 0.300 | RR 2.00 (1.42 a 2.81) | OR 3.50 (1.95 a 6.29) | DR 0.300 (0.169 a 0.431) | FAE 0.500
+Ensayo (tratamiento/control):
+riesgos 0.080 / 0.120 | RR 0.67 (0.46 a 0.98) | OR 0.64 (0.42 a 0.97) | DR -0.040 (-0.077 a -0.003) | FAE -0.500
+  RRR 0.333  NNT 25.0
+OR frente a RR según la frecuencia del evento:
+  riesgo basal 0.01, RR 2.0 -> OR 2.02
+  riesgo basal 0.05, RR 2.0 -> OR 2.11
+  riesgo basal 0.10, RR 2.0 -> OR 2.25
+  riesgo basal 0.30, RR 2.0 -> OR 3.50
+  riesgo basal 0.40, RR 2.0 -> OR 6.00
+Tasa de incidencia: 12 casos en 4800 personas-mes = 3.0 por 100 personas-año

@@ -1,0 +1,165 @@
+\chapter{Medidas de frecuencia, asociación e impacto}
+\label{cap:asociacion}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Distinguir prevalencia, incidencia acumulada y tasa de incidencia.
+  \item Calcular riesgo relativo, razón de momios y diferencia de riesgos.
+  \item Elegir la medida que corresponde a cada diseño.
+  \item Comunicar el beneficio de un tratamiento con el número necesario a tratar.
+\end{itemize}
+\end{objetivos}
+
+\section{¿Qué tan frecuente es?}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{3cm}L{5.2cm}Y}
+\toprule
+\cabeza Medida & \sffamily\bfseries Cálculo & \sffamily\bfseries Responde \\
+\midrule
+Prevalencia & Casos existentes / población en ese momento & ¿Cuántos la tienen hoy? \\
+Incidencia acumulada (riesgo) & Casos nuevos / personas sanas al inicio & ¿Qué probabilidad hay de enfermar en el periodo? \\
+Tasa de incidencia & Casos nuevos / suma de tiempo en riesgo & ¿A qué velocidad aparecen? \\
+\bottomrule
+\end{tabularx}
+\caption{Medidas de frecuencia.}
+\end{table}
+
+Piensa en una tina: la incidencia es el agua que entra por la llave; la prevalencia, el nivel del agua; las
+curaciones y las muertes, el desagüe. Un tratamiento que alarga la vida sin curar \emph{aumenta} la
+prevalencia, y eso es una buena noticia.
+
+Para la tasa se suma el tiempo que cada quien estuvo en riesgo. Si en una cohorte hay 12 casos en 4800
+personas-mes, es decir, 400 personas-año, la tasa es $12/400=3$ casos por cada 100 personas-año.
+
+\section{La tabla de 2 × 2}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\cabeza & \sffamily\bfseries Enfermos & \sffamily\bfseries Sanos & \sffamily\bfseries Total \\
+\midrule
+Expuestos & $a$ & $b$ & $a+b$ \\
+No expuestos & $c$ & $d$ & $c+d$ \\
+\bottomrule
+\end{tabular}
+\caption{La tabla de la que sale todo. Pon siempre la exposición en los renglones.}
+\end{table}
+
+\section{Riesgo relativo: cohortes y ensayos}
+\[
+RR=\frac{a/(a+b)}{c/(c+d)}
+\]
+
+\begin{ejemplo}[anemia y bajo peso al nacer]
+Una cohorte ficticia sigue a 200 embarazadas con anemia y a 400 sin ella. Nacen con bajo peso 30 y 20 bebés.
+\[
+RR=\frac{30/200}{20/400}=\frac{0.15}{0.05}=3.0\quad(\text{IC95\,\%: }1.75\text{ a }5.15).
+\]
+\textbf{Interpretación:} el riesgo de bajo peso en las embarazadas con anemia es \emph{tres veces} el de las que no
+la tienen. El intervalo no incluye el 1.
+
+\smallskip
+\textbf{Diferencia de riesgos:} $0.15-0.05=0.10$ (IC95\,\%: 0.046 a 0.154): hay 10 casos más por cada 100
+embarazadas con anemia.
+\end{ejemplo}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.5cm}Y}
+\toprule
+\cabeza Valor & \sffamily\bfseries Lectura \\
+\midrule
+$RR=1$ & El riesgo es igual \\
+$RR>1$ & La exposición se asocia con más riesgo. $RR=1.4$: 40\,\% más \\
+$RR<1$ & Se asocia con menos riesgo. $RR=0.7$: 30\,\% menos \\
+\bottomrule
+\end{tabularx}
+\caption{Cómo leer un riesgo relativo.}
+\end{table}
+
+\section{Razón de momios: casos y controles}
+
+En los casos y controles tú decides cuántos enfermos entran, así que no se puede calcular el riesgo. Lo que se
+compara son los \concepto{momios} (\ingles{odds}): cuántos expuestos hay por cada no expuesto. La
+\concepto{razón de momios} (RM, en inglés \ingles{odds ratio}, OR) es
+\[
+RM=\frac{a\,d}{b\,c}.
+\]
+
+\begin{ejemplo}[humo de leña y EPOC]
+En un estudio ficticio, 60 de 100 pacientes con EPOC cocinaron con leña durante años, y también 30 de 100
+controles. Entonces $a=60$, $b=30$, $c=40$ y $d=70$:
+\[
+RM=\frac{60\times70}{30\times40}=3.5\quad(\text{IC95\,\%: }1.95\text{ a }6.29).
+\]
+\textbf{Interpretación:} los momios de haber cocinado con leña son 3.5 veces mayores en quienes tienen EPOC.
+\end{ejemplo}
+
+\begin{recuerda}
+\textbf{La RM no es el RR.} Se parecen cuando la enfermedad es rara. Si el riesgo basal es de 1\,\%, un RR de 2
+equivale a una RM de 2.02. Si el riesgo basal es de 40\,\%, el mismo RR equivale a una RM de 6. Decir ``seis veces
+más riesgo'' en ese caso sería triplicar el efecto.
+\end{recuerda}
+
+En los transversales se usa la \textbf{razón de prevalencias}, que se calcula como el RR, pero con prevalencias.
+
+\section{El impacto de un tratamiento}
+
+\begin{ejemplo}[un anuncio engañoso]
+En un ensayo ficticio de 1000 pacientes, mueren 60 de 500 con el tratamiento habitual (12\,\%) y 40 de 500 con el
+nuevo (8\,\%).
+\begin{itemize}
+  \item \textbf{Riesgo relativo:} $0.08/0.12=0.67$.
+  \item \textbf{Reducción relativa (RRR):} $1-0.67=33\,\%$.
+  \item \textbf{Reducción absoluta (RRA):} $0.12-0.08=0.04$, es decir, 4 puntos.
+  \item \textbf{Número necesario a tratar:} $NNT=1/RRA=1/0.04=25$.
+\end{itemize}
+El anuncio dirá: ``¡reduce la mortalidad 33\,\%!''. Al paciente dile: ``de cada 25 personas que lo toman, se evita
+una muerte''. Las dos frases son ciertas; la segunda ayuda a decidir.
+\end{ejemplo}
+
+El mismo 33\,\% puede significar bajar de 12 a 8 muertes por cada 100, o de 12 a 8 por cada 100\,000. En el
+segundo caso, el NNT es de 25\,000. \textbf{Pide siempre el riesgo absoluto.}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{4cm}YY}
+\toprule
+\cabeza Diseño & \sffamily\bfseries Frecuencia & \sffamily\bfseries Asociación \\
+\midrule
+Transversal & Prevalencia & Razón de prevalencias, RM \\
+Casos y controles & Ninguna de la enfermedad & RM \\
+Cohorte & Incidencia & RR, razón de tasas, diferencia de riesgos \\
+Ensayo clínico & Incidencia & RR, RRA, NNT \\
+\bottomrule
+\end{tabularx}
+\caption{La medida correcta para cada diseño.}
+\end{table}
+
+\begin{actividad}[traductores]
+Cada equipo recibe un resultado (``RR 0.80; IC95\,\%: 0.65 a 0.98'') y lo explica de tres formas: a un colega, a un
+paciente y a un periodista. El grupo revisa que ninguna sea falsa.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Qué diferencia hay entre prevalencia e incidencia?
+  \item ¿Por qué no se calcula el RR en un estudio de casos y controles?
+  \item ¿Qué significa un NNT de 10?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item En una cohorte, 24 de 120 trabajadores nocturnos y 15 de 180 diurnos desarrollan hipertensión. Calcula el RR
+  e interprétalo.
+  \item En casos y controles, 50 de 100 casos y 25 de 100 controles estuvieron expuestos. Calcula la RM.
+  \item Un tratamiento baja las recaídas de 10\,\% a 6\,\%. Calcula RRR, RRA y NNT.
+  \item Interpreta: ``RM = 1.8 (IC95\,\%: 0.9 a 3.6)''.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Por qué crees que la publicidad usa el riesgo relativo y no el absoluto?
+\end{ejs}

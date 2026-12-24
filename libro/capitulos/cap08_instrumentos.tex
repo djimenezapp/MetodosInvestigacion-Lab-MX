@@ -1,0 +1,196 @@
+\chapter{Instrumentos y recolección de datos}
+\label{cap:instrumentos}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Distinguir validez de confiabilidad y saber cómo se evalúa cada una.
+  \item Calcular e interpretar kappa, sensibilidad, especificidad y valores predictivos.
+  \item Diseñar preguntas de cuestionario claras y neutras.
+  \item Organizar una base de datos lista para analizar.
+\end{itemize}
+\end{objetivos}
+
+\section{Medir bien: validez y confiabilidad}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+  \foreach \x/\t/\p in {
+    0/{Confiable, no válido}/{.62/.55,.72/.62,.6/.68,.75/.5,.68/.72},
+    4.2/{Válido en promedio,\\ poco confiable}/{-.7/.3,.6/-.5,.1/.8,-.3/-.7,.75/.35},
+    8.4/{Válido y confiable}/{.05/.08,-.1/.02,.08/-.1,-.05/-.08,.12/.1}}{
+    \begin{scope}[shift={(\x,0)}]
+      \fill[guindaclaro] circle (1.35); \fill[white] circle (.95); \fill[dorado!50] circle (.55); \fill[white] circle (.2);
+      \foreach \a/\b in \p \fill[guinda] (\a,\b) circle (2.3pt);
+      \node[align=center,anchor=north] at (0,-1.5) {\t};
+    \end{scope}}
+\end{tikzpicture}
+\caption{El centro del blanco es el valor verdadero.}
+\end{figure}
+
+\begin{itemize}
+  \item \concepto{Validez}: el instrumento mide lo que dice medir. Se evalúa su \textbf{contenido}
+  (lo revisan expertos), su \textbf{criterio} (se compara con un estándar de referencia) y su
+  \textbf{constructo} (se comporta como predice la teoría).
+  \item \concepto{Confiabilidad}: da el mismo resultado en las mismas condiciones. Puede ser
+  \textbf{test-retest} (en el tiempo), \textbf{interobservador} (entre personas) o
+  \textbf{consistencia interna} (entre las preguntas de una escala).
+\end{itemize}
+
+Una báscula mal calibrada que siempre marca dos kilos de más es confiable, pero no válida.
+
+\section{Consistencia interna: alfa de Cronbach}
+
+Si varias preguntas miden lo mismo, deben moverse juntas:
+\[
+\alpha=\frac{k}{k-1}\left(1-\frac{\sum s_i^2}{s_T^2}\right),
+\]
+donde $k$ es el número de preguntas, $s_i^2$ la varianza de cada una y $s_T^2$ la varianza del
+puntaje total. En una escala de 4 preguntas con $\sum s_i^2=7.433$ y $s_T^2=26.3$:
+$\alpha=\frac43(1-0.283)=0.956$.
+
+Como guía, se busca un valor de 0.70 o más. Uno muy alto, como este, puede indicar que hay
+preguntas repetidas. Y un alfa alto no prueba que la escala sea válida.
+
+\section{Acuerdo entre observadores: kappa}
+
+Dos médicos leen las mismas 100 radiografías:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\cabeza & \sffamily\bfseries B: neumonía & \sffamily\bfseries B: normal & \sffamily\bfseries Total \\
+\midrule
+A: neumonía & 40 & 10 & 50 \\
+A: normal & 5 & 45 & 50 \\
+Total & 45 & 55 & 100 \\
+\bottomrule
+\end{tabular}
+\caption{Lectura de 100 radiografías por dos médicos (datos ficticios).}
+\end{table}
+
+Coinciden en 85 de 100 ($P_o=0.85$). Pero si cada uno respondiera al azar con sus mismos
+porcentajes, coincidirían en $P_e=0.50\times0.45+0.50\times0.55=0.50$. El \concepto{índice kappa}
+descuenta esa suerte:
+\[
+\kappa=\frac{P_o-P_e}{1-P_e}=\frac{0.85-0.50}{1-0.50}=0.70 .
+\]
+Con la escala de \citet{landis1977}: 0.41--0.60 moderado, 0.61--0.80 sustancial y más de 0.80
+casi perfecto. Los cortes son convencionales.
+
+\section{Pruebas diagnósticas}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\cabeza & \sffamily\bfseries Enfermos & \sffamily\bfseries Sanos & \sffamily\bfseries Total \\
+\midrule
+Prueba positiva & 80 (VP) & 45 (FP) & 125 \\
+Prueba negativa & 20 (FN) & 855 (VN) & 875 \\
+Total & 100 & 900 & 1000 \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de una prueba en 1000 personas (datos ficticios).}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Sensibilidad:} de los enfermos, cuántos detecta. $80/100=80\,\%$.
+  \item \textbf{Especificidad:} de los sanos, a cuántos descarta. $855/900=95\,\%$.
+  \item \textbf{Valor predictivo positivo (VPP):} de los positivos, cuántos están enfermos. $80/125=64\,\%$.
+  \item \textbf{Valor predictivo negativo (VPN):} de los negativos, cuántos están sanos. $855/875=97.7\,\%$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.8\linewidth]{figuras/cap08_vpp.pdf}
+\caption{El VPP de la misma prueba (sensibilidad de 80\,\%, especificidad de 95\,\%) cambia con la
+prevalencia.}
+\label{fig:vpp}
+\end{figure}
+
+El paciente no pregunta por la sensibilidad; pregunta ``salí positivo, ¿estoy enfermo?''. Eso es el
+VPP, y depende de qué tan común sea la enfermedad (figura~\ref{fig:vpp}). Si solo 1\,\% la
+tiene, 86 de cada 100 positivos son falsas alarmas. Por eso no se hacen pruebas a todo el mundo
+``por si acaso''.
+
+\section{Hacer un buen cuestionario}
+
+Antes de escribir uno, busca si ya existe un instrumento validado en español y en una población
+parecida. Si lo tienes que construir:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.7cm}YY}
+\toprule
+\cabeza Problema & \sffamily\bfseries Pregunta con error & \sffamily\bfseries Versión corregida \\
+\midrule
+Doble pregunta & ¿Come frutas y verduras? & Dos preguntas separadas \\
+Inductora & ¿Verdad que evita el tabaco? & ¿Fuma actualmente? \\
+Vaga & ¿Hace ejercicio con frecuencia? & En los últimos 7 días, ¿cuántos días hizo 30 minutos o más de actividad física? \\
+Tecnicismo & ¿Padece disnea? & ¿Le falta el aire al caminar en terreno plano? \\
+Opciones que se enciman & 20--30, 30--40 años & Edad en años cumplidos \\
+Faltan opciones & Sí / No & Sí / No / No sabe / Prefiere no contestar \\
+\bottomrule
+\end{tabularx}
+\caption{Errores frecuentes al redactar preguntas.}
+\end{table}
+
+\begin{caso}{el cuestionario del proyecto RESPIRA}
+En la ENMH construimos un cuestionario sobre las condiciones sociodemográficas, de salud y del
+ambiente para el proyecto RESPIRA, dedicado a la calidad del aire y la salud respiratoria. El
+proceso deja varias lecciones:
+\begin{itemize}
+  \item \textbf{Consentimiento primero.} Ninguna pregunta se hace antes de explicarlo y aceptarlo.
+  \item \textbf{De lo fácil a lo delicado.} Primero los datos generales y la vivienda; después los
+  antecedentes y los hábitos.
+  \item \textbf{Saltos.} La sección de riesgo de cáncer de pulmón solo se aplica a personas de 40
+  años o más.
+  \item \textbf{Exposiciones locales.} Además del tabaco, se pregunta por el humo de leña y las
+  exposiciones en el trabajo.
+  \item \textbf{Varias versiones.} Se revisó muchas veces antes de salir a campo. El primer borrador
+  nunca es el bueno.
+\end{itemize}
+\end{caso}
+
+La \concepto{prueba piloto} se hace con 15 a 30 personas parecidas a las de la muestra, que no
+participarán en el estudio. Mide cuánto tarda, qué no se entiende y qué falta.
+
+\section{La base de datos}
+
+\begin{enumerate}
+  \item Una fila por unidad de análisis y una columna por variable.
+  \item Nombres cortos, sin acentos ni espacios: \texttt{edad}, \texttt{hb\_t3}, \texttt{n\_controles}.
+  \item Un solo tipo de dato por columna. Nada de ``12 aprox.''.
+  \item Los datos faltantes se dejan vacíos; no se usa 0 ni 999 sin documentarlo.
+  \item Un \concepto{diccionario de datos} con el nombre, el significado, las unidades y los valores.
+  \item Sin nombres: se usa un \textbf{folio}, y la lista que lo une con la identidad se guarda aparte.
+  \item El archivo original no se toca. Se trabaja sobre una copia y se registran los cambios.
+\end{enumerate}
+
+\begin{actividad}[cuestionario bajo ataque]
+Cada equipo redacta cinco preguntas sobre hábitos de sueño y las aplica a dos compañeros de otro
+equipo, que responden de la manera más literal y maliciosa posible. Reescriban lo que se haya prestado
+a confusión.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Puede un instrumento ser confiable y no ser válido? Da un ejemplo.
+  \item ¿Qué corrige el índice kappa?
+  \item ¿Por qué el VPP cambia con la prevalencia?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Una prueba da 45 positivos entre 50 enfermos y 30 positivos entre 150 sanos. Calcula
+  sensibilidad, especificidad, VPP y VPN.
+  \item Dos enfermeras clasifican 200 heridas como infectadas o no. Coinciden en 60 infectadas y
+  100 no infectadas; en 25 solo la primera dijo ``infectada'' y en 15 solo la segunda. Calcula kappa.
+  \item Corrige: ``¿Está usted de acuerdo en que el excelente servicio de la clínica es rápido y amable?''.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Qué preguntas de tu cuestionario podrían incomodar a una persona? ¿Cómo las harías?
+\end{ejs}

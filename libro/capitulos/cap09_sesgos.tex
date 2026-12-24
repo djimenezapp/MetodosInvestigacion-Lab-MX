@@ -1,0 +1,169 @@
+\chapter{Sesgos, confusión y causalidad}
+\label{cap:sesgos}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Diferenciar el error aleatorio del error sistemático.
+  \item Reconocer los sesgos de selección y de información.
+  \item Detectar la confusión y describir cómo se controla.
+  \item Usar los criterios de Bradford Hill para discutir causalidad.
+\end{itemize}
+\end{objetivos}
+
+\section{Dos maneras de equivocarse}
+
+El \concepto{error aleatorio} se debe al azar de la muestra. Disminuye al aumentar el tamaño y se
+expresa con el intervalo de confianza. El \concepto{error sistemático} o \concepto{sesgo} empuja
+siempre hacia el mismo lado. No disminuye con más participantes y no aparece en ningún
+intervalo: hay que evitarlo desde el diseño.
+
+De ahí salen dos ideas. La \textbf{validez interna} es que los resultados sean correctos para quienes
+participaron. La \textbf{validez externa} es que se puedan aplicar a otras personas. Sin la primera,
+la segunda no importa.
+
+\section{Sesgo de selección}
+
+Ocurre cuando los participantes difieren de la población, o los grupos entre sí, por la forma en que
+entraron o salieron del estudio.
+
+\begin{itemize}
+  \item \textbf{De Berkson (hospitalario):} los pacientes internados no representan a los de la
+  comunidad.
+  \item \textbf{De autoselección:} contestan quienes tienen más interés.
+  \item \textbf{De supervivencia:} solo estudias a los que siguen vivos.
+  \item \textbf{Por pérdidas:} los que abandonan suelen ser los que van peor.
+\end{itemize}
+
+\section{Sesgo de información}
+
+Ocurre cuando se mide mal, sobre todo si se mide de forma distinta en cada grupo.
+
+\begin{itemize}
+  \item \textbf{De memoria:} la madre de un bebé enfermo recuerda cada pastilla que tomó.
+  \item \textbf{Del entrevistador:} quien sabe que es un ``caso'' insiste más. Se evita con cegamiento.
+  \item \textbf{De deseabilidad social:} la gente declara menos alcohol y más ejercicio.
+  \item \textbf{De verificación:} solo se confirma el diagnóstico en quienes salieron positivos.
+\end{itemize}
+
+\section{Confusión: la tercera en discordia}
+
+Una \concepto{variable confusora} cumple tres condiciones: se asocia con la exposición, es un factor
+de riesgo del desenlace y no es un paso intermedio entre los dos.
+
+\begin{ejemplo}[¿el café da cáncer de pulmón?]
+Un estudio ficticio sigue a 2000 personas. Entre quienes toman café hay 82 casos en 1000 (8.2\,\%);
+entre quienes no toman, 28 en 1000 (2.8\,\%). El riesgo relativo es $8.2/2.8=2.93$. Parece grave.
+
+\smallskip
+Ahora separa a fumadores y no fumadores:
+
+\smallskip
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{Con café} & \textbf{Sin café} & \textbf{Riesgos} & \textbf{RR} \\
+\midrule
+Fumadores & 80 de 800 & 20 de 200 & 10\,\% y 10\,\% & 1.0 \\
+No fumadores & 2 de 200 & 8 de 800 & 1\,\% y 1\,\% & 1.0 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright El café no hace nada. Lo que ocurre es que 8 de cada 10 cafeteros de este estudio fuman.
+\end{ejemplo}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\linewidth]{figuras/cap09_confusion.pdf}
+\caption{La diferencia desaparece al estratificar por tabaquismo (datos ficticios).}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{3.2cm}L{3cm}Y}
+\toprule
+\cabeza Estrategia & \sffamily\bfseries Cuándo & \sffamily\bfseries En qué consiste \\
+\midrule
+Asignación al azar & Diseño (ensayos) & Reparte las confusoras, incluso las desconocidas \\
+Restricción & Diseño & Estudiar solo a no fumadores \\
+Pareamiento & Diseño & Un control de la misma edad y sexo por cada caso \\
+Estratificación & Análisis & Calcular el resultado en cada grupo \\
+Modelo multivariado & Análisis & Regresión que ajusta por varias variables a la vez \\
+\bottomrule
+\end{tabularx}
+\caption{Cómo controlar la confusión.}
+\end{table}
+
+Solo se puede ajustar por lo que se midió. Por eso las confusoras se piensan en el protocolo, no
+cuando ya están los datos. Y no se ajusta por todo: si ajustas por una \textbf{mediadora}
+(figura~\ref{fig:papeles}), borras parte del efecto que buscas.
+
+\section{¿Asociación o causa?}
+
+Que dos cosas ocurran juntas puede deberse al azar, a un sesgo, a la confusión, a la
+\textbf{causalidad inversa} (la enfermedad provocó la exposición) o, en efecto, a que una causa la
+otra. Para llegar a la última hay que descartar las anteriores.
+
+Austin Bradford Hill propuso nueve aspectos para orientar el juicio \parencite{hill1965}:
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.9cm}YY}
+\toprule
+\cabeza Aspecto & \sffamily\bfseries Pregunta & \sffamily\bfseries Tabaco y cáncer de pulmón \\
+\midrule
+Fuerza & ¿Es grande la asociación? & El riesgo se multiplica varias veces \\
+Consistencia & ¿Se repite en otros estudios? & Sí, en muchos países \\
+Especificidad & ¿Se liga a una enfermedad? & No: causa varias. Es el aspecto más débil \\
+\textbf{Temporalidad} & ¿La causa fue antes? & Se fuma décadas antes \\
+Gradiente & ¿A más dosis, más riesgo? & Sí \\
+Plausibilidad & ¿Tiene sentido biológico? & Hay carcinógenos en el humo \\
+Coherencia & ¿Encaja con lo conocido? & Sí \\
+Experimento & ¿Al quitar la causa baja el riesgo? & Baja al dejar de fumar \\
+Analogía & ¿Hay casos parecidos? & Otros humos tóxicos \\
+\bottomrule
+\end{tabularx}
+\caption{Aspectos de Bradford Hill.}
+\end{table}
+
+No es una lista que se palomea. El propio Hill advirtió que ninguno es prueba definitiva. Solo la
+temporalidad es indispensable.
+
+\begin{caso}{tratamiento y transmisión de VIH entre países}
+Los países con mayor cobertura de antirretrovirales en el embarazo suelen tener menos infecciones en
+niños. ¿Basta para decir que el tratamiento evita la transmisión? \textbf{Con esos datos, no}: son
+ecológicos, y los países con más cobertura también tienen más hospitales y recursos. Sabemos que el
+tratamiento protege porque lo mostraron \emph{ensayos clínicos}. Los datos por país son coherentes con
+esa conclusión, pero no la demuestran.
+\end{caso}
+
+\begin{recuerda}
+Ante una asociación pregunta, en este orden: ¿es azar?, ¿es un sesgo?, ¿hay una confusora?, ¿qué fue
+primero? Solo después habla de causa. Y escribe ``se asocia con'', no ``provoca'', si tu estudio es
+transversal.
+\end{recuerda}
+
+\begin{actividad}[noticias con lupa]
+Lleven una noticia que diga ``estudio demuestra que\ldots''. Identifiquen el tipo de estudio, dos sesgos
+posibles y una confusora, y reescriban el titular de forma honesta.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Por qué aumentar la muestra no elimina un sesgo?
+  \item ¿Qué tres condiciones debe cumplir una variable confusora?
+  \item ¿Cuál es el único aspecto de Bradford Hill que es indispensable?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Las ciudades con más bomberos tienen más incendios. Explica la asociación.
+  \item Nombra el sesgo: (a) una encuesta de satisfacción que solo contestan los que regresaron;
+  (b) preguntar a pacientes con cáncer qué comían hace 20 años; (c) un médico que mide la presión con más
+  cuidado en el grupo del fármaco nuevo.
+  \item En el estudio de controles prenatales y anemia, propón una confusora y di cómo la controlarías.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Recuerdas algún tratamiento que ``le funcionó a un conocido''? ¿Qué otras explicaciones hay?
+\end{ejs}

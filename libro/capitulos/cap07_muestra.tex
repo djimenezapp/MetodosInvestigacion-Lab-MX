@@ -1,0 +1,184 @@
+\chapter{Población, muestra y muestreo}
+\label{cap:muestra}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Distinguir población blanco, población accesible y muestra.
+  \item Redactar criterios de inclusión, exclusión y eliminación.
+  \item Elegir un tipo de muestreo y reconocer sus consecuencias.
+  \item Calcular el tamaño de muestra para una proporción y para comparar dos grupos.
+\end{itemize}
+\end{objetivos}
+
+\section{De todos a unos cuantos}
+
+Para saber si la sopa tiene sal no te la tomas toda: basta una cucharada, siempre que hayas
+revuelto antes. Esa es la idea del muestreo. La cucharada es la muestra; revolver es el azar.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\sffamily\small]
+  \fill[guindaclaro] (0,0) ellipse (6.4 and 2.1);
+  \fill[dorado!45] (.6,-.25) ellipse (4.4 and 1.45);
+  \fill[guinda] (1.5,-.45) ellipse (1.9 and .75);
+  \node[color=guinda] at (-2.1,1.55) {\textbf{Población blanco:} todas las embarazadas de Puebla};
+  \node[text width=2.6cm,align=center] at (-2,-.3) {\textbf{Accesible:} las de tres centros de salud en 2026};
+  \node[color=white] at (1.5,-.45) {\textbf{Muestra:} 257};
+\end{tikzpicture}
+\caption{Población blanco, población accesible y muestra.}
+\end{figure}
+
+La \concepto{unidad de análisis} es aquello de lo que se obtiene cada dato (una paciente, un
+expediente, un tumor, un municipio). Confundirla es un error común: 100 radiografías de 50
+pacientes no son 100 pacientes.
+
+\section{Criterios de selección}
+
+\begin{itemize}
+  \item \textbf{Inclusión:} lo que debe tener alguien para entrar. \emph{Embarazada de 28 semanas o
+  más, de 18 años o más, con expediente en el centro de salud y que acepte participar.}
+  \item \textbf{Exclusión:} lo que impide participar a alguien que \emph{sí cumple} los de inclusión.
+  \emph{Enfermedad hematológica previa; transfusión en los últimos tres meses.}
+  \item \textbf{Eliminación:} lo que ocurre ya dentro del estudio y obliga a sacar los datos.
+  \emph{Retira su consentimiento; se pierde la muestra de laboratorio.}
+\end{itemize}
+
+La exclusión \textbf{no es} la inclusión al revés. Si incluyes a mujeres embarazadas, ``no estar
+embarazada'' no es un criterio de exclusión.
+
+\section{Tipos de muestreo}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{2.8cm}Y}
+\toprule
+\cabeza Probabilístico & \sffamily\bfseries Cómo funciona \\
+\midrule
+Aleatorio simple & Se sortea de una lista completa (\concepto{marco muestral}) \\
+Sistemático & Uno de cada $k$, con arranque al azar. Con 800 expedientes y una muestra de 200, uno de cada 4 \\
+Estratificado & Se divide en grupos (rural y urbano) y se sortea en cada uno \\
+Por conglomerados & Se sortean grupos completos (escuelas, manzanas) y se estudia a sus integrantes \\
+\midrule
+\cabeza No probabilístico & \sffamily\bfseries Cómo funciona \\
+\midrule
+Por conveniencia & Los que están a la mano \\
+Consecutivo & Todos los que llegan y cumplen criterios en un periodo \\
+Por cuotas & Se fija cuántos de cada tipo, pero no se sortean \\
+Bola de nieve & Un participante recomienda a otro; útil en poblaciones ocultas \\
+\bottomrule
+\end{tabularx}
+\caption{Tipos de muestreo.}
+\end{table}
+
+En el \textbf{probabilístico}, cada persona tiene una probabilidad \emph{conocida} de ser elegida,
+mayor que cero; no tiene que ser la misma para todos. Es el único que permite calcular con
+fundamento el margen de error y generalizar a la población.
+
+\section{El tamaño no corrige el sesgo}
+
+Es común escuchar que en comunidades rurales ``conviene'' el muestreo por conveniencia. Lo
+correcto es decir que a veces es \emph{lo único posible}, y que tiene un precio. La
+figura~\ref{fig:conveniencia} lo muestra con una simulación: en una población de 10\,000
+embarazadas, el 30.4\,\% tiene anemia, pero entre las que acuden a consulta la cifra es de
+20.1\,\%. Tomamos 2000 muestras de 300 mujeres de cada forma.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.86\linewidth]{figuras/cap07_muestreo.pdf}
+\caption{Prevalencia estimada en 2000 muestras al azar y 2000 por conveniencia (datos simulados,
+\script{cap07\_muestra.py}).}
+\label{fig:conveniencia}
+\end{figure}
+
+Las muestras al azar se equivocan un poco hacia un lado y hacia el otro, y en promedio aciertan.
+Las tomadas en la consulta se equivocan siempre hacia el mismo lado, porque nunca ven a las
+mujeres que no llegan. Con 3000 mujeres por muestra, la distribución naranja sería más angosta
+y estaría igual de equivocada.
+
+\begin{clinica}[alternativas en una comunidad rural]
+Si no hay lista de embarazadas, se puede construir con las parteras y las promotoras; sortear
+manzanas o localidades (conglomerados) y visitarlas, o hacer un muestreo consecutivo y comparar
+a las participantes con los datos del censo. Si solo se puede por conveniencia, se dice en las
+limitaciones y se evita generalizar.
+\end{clinica}
+
+\section{¿Cuántos necesito?}
+
+Depende de tres decisiones, no de un porcentaje fijo de la población: qué tan frecuente es el
+fenómeno, qué precisión quieres y cuánta confianza.
+
+\subsection{Para estimar una proporción}
+\[
+n=\frac{z^2\,p\,(1-p)}{d^2}
+\]
+donde $z=1.96$ para 95\,\% de confianza, $p$ es la proporción esperada (de estudios previos) y $d$
+es la precisión, es decir, el margen de error. Si la población es pequeña y se conoce su
+tamaño $N$, se corrige:
+\[
+n_f=\frac{n}{1+\dfrac{n-1}{N}}
+\]
+
+\begin{ejemplo}[prevalencia de anemia]
+Se espera $p=0.30$ y se quiere un margen de $\pm5$ puntos ($d=0.05$):
+\[
+n=\frac{1.96^2\times0.30\times0.70}{0.05^2}=322.7\ \Rightarrow\ 323 .
+\]
+Los tres centros de salud atienden a $N=800$ embarazadas al año:
+\[
+n_f=\frac{322.7}{1+\frac{321.7}{800}}=230.1\ \Rightarrow\ 231 .
+\]
+Si se teme perder al 10\,\%, se divide entre $0.90$: $231/0.90=256.7$, es decir, \textbf{257
+mujeres}. Siempre se redondea hacia arriba.
+\end{ejemplo}
+
+La precisión es cara. Con $p=0.30$ y sin corregir por población, se necesitan 81 personas para un
+margen de 10 puntos, 323 para 5, 897 para 3 y 2017 para 2. Si no tienes idea de $p$, usa 0.50, que
+da la muestra más grande: 385 para 5 puntos.
+
+\subsection{Para comparar dos grupos}
+Aquí entra la \concepto{potencia}: la probabilidad de detectar una diferencia que sí existe
+(suele pedirse 80\,\% o más). Para dos proporciones, por grupo:
+\[
+n=\frac{\left[z_{\alpha/2}\sqrt{2\bar p(1-\bar p)}+z_{\beta}\sqrt{p_1(1-p_1)+p_2(1-p_2)}\right]^2}{(p_1-p_2)^2},
+\qquad \bar p=\frac{p_1+p_2}{2}.
+\]
+Para detectar que la anemia baja de 35\,\% a 20\,\% se requieren \textbf{138 mujeres por grupo} con
+80\,\% de potencia y 185 con 90\,\%. En la práctica se usa un programa (OpenEpi, G*Power o el
+\ingles{script} del repositorio), pero debes poder explicar qué números le diste y de dónde
+salieron.
+
+Para dos medias: $n=2\,(z_{\alpha/2}+z_\beta)^2\,\sigma^2/\Delta^2$. Con una desviación estándar del
+peso al nacer de 500~g y una diferencia de interés de 150~g, son 175 recién nacidos por grupo.
+
+\begin{recuerda}
+Entre más pequeña es la diferencia que buscas, más personas necesitas. Un estudio pequeño que ``no
+encontró diferencia'' quizá solo no podía verla.
+\end{recuerda}
+
+\begin{actividad}[la bolsa de frijoles]
+Una bolsa tiene frijoles negros y bayos en una proporción que solo conoce el profesor. Cada equipo
+toma una muestra de 10 y otra de 50 y calcula el porcentaje de negros. Anoten todos los resultados
+en el pizarrón: ¿en cuál tamaño se parecen más entre sí? ¿Qué pasaría si los negros estuvieran
+todos en el fondo?
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Qué diferencia hay entre muestreo probabilístico y no probabilístico?
+  \item ¿Cuál es la diferencia entre criterios de exclusión y de eliminación?
+  \item ¿Qué es la potencia de un estudio?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Calcula el tamaño de muestra para estimar una prevalencia de hipertensión de 25\,\% con un
+  margen de 4 puntos y 95\,\% de confianza.
+  \item Ajusta el resultado anterior a una población de 1500 personas y a 15\,\% de pérdidas.
+  \item Hay 1200 expedientes y necesitas 150 por muestreo sistemático. ¿Cuál es el intervalo $k$ y
+  cómo eliges el primero?
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item Una encuesta en redes sociales tiene 50\,000 respuestas y otra, por sorteo, 1000. ¿En cuál
+  confías más y por qué?
+\end{ejs}

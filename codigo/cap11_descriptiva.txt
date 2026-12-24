@@ -1,0 +1,37 @@
+Edad: media 21.4 mediana 22 moda 22 DE 2.61
+  desviaciones al cuadrado: [11.56, 1.96, 0.36, 0.36, 12.96] 27.2
+Con 44 en vez de 25: media 25.2 mediana 22 DE 10.64
+Peso A 3100 141.4 CV4.6
+Peso B 3100 698.6 CV22.5
+(569, 32)
+dx
+benigno    357
+maligno    212
+Name: count, dtype: int64 dx
+benigno    0.627
+maligno    0.373
+Name: proportion, dtype: float64
+        mean radius  mean texture  mean area
+mean          14.13         19.29     654.89
+median        13.37         18.84     551.10
+std            3.52          4.30     351.91
+dx                   benigno  maligno
+mean radius  mean      12.15    17.46
+             median    12.20    17.33
+             std        1.78     3.20
+mean texture mean      17.91    21.60
+             median    17.39    21.46
+             std        4.00     3.78
+mean area    mean     462.79   978.38
+             median   458.40   932.00
+             std      134.29   367.94
+dx           
+benigno  0.25    11.08
+         0.50    12.20
+         0.75    13.37
+maligno  0.25    15.08
+         0.50    17.33
+         0.75    19.59
+Name: mean radius, dtype: float64
+corr radio-perímetro 0.998
+P(peso<2500) si N(3100,450): 0.091

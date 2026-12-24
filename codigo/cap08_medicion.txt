@@ -1,0 +1,9 @@
+Varianzas de los ítems: [2.167 1.467 2.3   1.5  ]  suma: 7.433  varianza del total: 26.3
+Alfa de Cronbach: 0.956
+Kappa: Po=0.85 Pe=0.500 k=0.700
+Sens=0.800 Esp=0.950 VPP=0.640 VPN=0.977
+  prevalencia 0.01 -> VPP 0.139
+  prevalencia 0.02 -> VPP 0.246
+  prevalencia 0.10 -> VPP 0.640
+  prevalencia 0.30 -> VPP 0.873
+  prevalencia 0.50 -> VPP 0.941

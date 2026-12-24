@@ -1,0 +1,176 @@
+\chapter{Estadística descriptiva}
+\label{cap:descriptiva}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Resumir una variable con la medida adecuada a su escala y su distribución.
+  \item Calcular e interpretar media, mediana, moda, desviación estándar y cuartiles.
+  \item Leer histogramas y diagramas de caja.
+  \item Construir la tabla 1 de un estudio.
+\end{itemize}
+\end{objetivos}
+
+\section{Describir antes de probar}
+
+La \concepto{estadística descriptiva} resume los datos que tienes. La \concepto{estadística
+inferencial} usa esos datos para decir algo de quienes no estudiaste. ``El 30\,\% de las 240
+embarazadas de la muestra tiene anemia'' es descriptiva. ``Entre 24\,\% y 36\,\% de las embarazadas de la
+población tiene anemia'' es inferencial. Siempre se empieza por la primera.
+
+\section{El centro}
+
+\begin{ejemplo}[la edad de cinco embarazadas]
+Edades: 18, 20, 22, 22, 25.
+\begin{itemize}
+  \item \textbf{Media:} $\bar x=(18+20+22+22+25)/5=107/5=21.4$ años.
+  \item \textbf{Mediana:} el valor de en medio una vez ordenados: 22 años.
+  \item \textbf{Moda:} el que más se repite: 22 años.
+\end{itemize}
+Ahora cambia la de 25 por una de 44. La media sube a 25.2; la mediana sigue en 22.
+\end{ejemplo}
+
+La media usa todos los valores y por eso la jalan los extremos. La mediana es \concepto{robusta}. Con
+datos muy asimétricos (días de hospitalización, ingresos, tiempo de espera), informa la mediana. Si hay
+un número par de datos, la mediana es el promedio de los dos centrales.
+
+\section{La dispersión}
+
+Dos clínicas informan el mismo peso promedio al nacer, 3100 g:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{llcc}
+\toprule
+\cabeza Clínica & \sffamily\bfseries Pesos (g) & \sffamily\bfseries Media & \sffamily\bfseries DE \\
+\midrule
+A & 2900, 3000, 3100, 3100, 3200, 3300 & 3100 & 141 \\
+B & 2100, 2600, 3000, 3200, 3700, 4000 & 3100 & 699 \\
+\bottomrule
+\end{tabular}
+\caption{La misma media, dos realidades (datos ficticios).}
+\end{table}
+
+En la clínica B hay un bebé de 2100 g que el promedio esconde. La \concepto{desviación estándar} (DE)
+indica qué tanto se alejan los datos de la media:
+\[
+s=\sqrt{\frac{\sum (x_i-\bar x)^2}{n-1}} .
+\]
+Con las edades del ejemplo, las diferencias al cuadrado suman
+$11.56+1.96+0.36+0.36+12.96=27.2$, y $s=\sqrt{27.2/4}=2.61$ años.
+
+Otras medidas:
+\begin{itemize}
+  \item \textbf{Rango:} máximo menos mínimo. Depende solo de dos datos.
+  \item \textbf{Rango intercuartil (RIC):} del percentil 25 al 75; contiene la mitad central. Acompaña
+  a la mediana.
+  \item \textbf{Coeficiente de variación:} $CV=100\,s/\bar x$. Sirve para comparar variables con
+  unidades distintas. En la clínica A es de 4.6\,\% y en la B de 22.5\,\%.
+\end{itemize}
+
+\section{La distribución normal}
+
+Muchas variables biológicas forman una campana. Cuando es así, la media y la desviación estándar bastan
+para describirla:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.84\linewidth]{figuras/cap11_normal.pdf}
+\caption{Pesos al nacer con distribución normal, media de 3100 g y DE de 450 g. Dentro de una, dos y
+tres desviaciones está alrededor del 68\,\%, el 95\,\% y el 99.7\,\% de los bebés.}
+\label{fig:normal}
+\end{figure}
+
+La \concepto{puntuación z} dice a cuántas desviaciones de la media está un valor:
+$z=(x-\bar x)/s$. Un bebé de 2500 g tiene $z=(2500-3100)/450=-1.33$; con esa campana, 9.1\,\% de los
+recién nacidos pesaría menos. Así funcionan las curvas de crecimiento.
+
+No todo es normal. Si la media y la mediana son muy distintas, o la DE es mayor que la mitad de la media
+en una variable que no puede ser negativa, sospecha asimetría y mira el histograma.
+
+\section{Un caso real: tumores de mama}
+
+La práctica 1 del curso (capítulo~\ref{cap:practicas}) usa el conjunto \ingles{Breast Cancer Wisconsin}
+\parencite{street1993}: mediciones de los núcleos celulares de 569 tumores de mama, 357 benignos
+(62.7\,\%) y 212 malignos (37.3\,\%).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+\cabeza & \multicolumn{2}{c}{\sffamily\bfseries Benigno ($n=357$)} & \multicolumn{2}{c}{\sffamily\bfseries Maligno ($n=212$)} \\
+\rowcolor{guindaclaro} & \sffamily Media (DE) & \sffamily Mediana & \sffamily Media (DE) & \sffamily Mediana \\
+\midrule
+Radio medio & 12.15 (1.78) & 12.20 & 17.46 (3.20) & 17.33 \\
+Textura media & 17.91 (4.00) & 17.39 & 21.60 (3.78) & 21.46 \\
+Área media & 462.79 (134.29) & 458.40 & 978.38 (367.94) & 932.00 \\
+\bottomrule
+\end{tabular}
+\caption{Tres características de los núcleos según el diagnóstico (\script{cap11\_descriptiva.py}).}
+\label{tab:mama}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{figuras/cap11_radio.pdf}
+\caption{Radio medio del núcleo. Izquierda, histograma; derecha, diagrama de caja: la línea blanca es la
+mediana, la caja va del percentil 25 al 75 y los círculos son valores extremos.}
+\end{figure}
+
+Los malignos tienen núcleos más grandes y también más variables. Pero las distribuciones \textbf{se
+enciman}: hay malignos con radio de 12 y benignos con radio de 16. Con esta sola variable no se puede
+diagnosticar.
+
+\section{Qué gráfica usar}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{L{5.4cm}Y}
+\toprule
+\cabeza Quiero mostrar\ldots & \sffamily\bfseries Gráfica \\
+\midrule
+Una variable cualitativa & Barras, con el eje desde cero \\
+Una cuantitativa & Histograma o caja \\
+Una cuantitativa en varios grupos & Cajas lado a lado \\
+Dos cuantitativas & Dispersión \\
+Un cambio en el tiempo & Líneas \\
+\bottomrule
+\end{tabularx}
+\caption{Elegir la gráfica. El pastel solo se entiende con dos o tres categorías.}
+\end{table}
+
+\section{La tabla 1}
+
+Casi todo artículo clínico comienza con una tabla que describe a los participantes por grupo. Las
+cuantitativas van como media (DE) si son simétricas, o mediana (RIC) si no; las cualitativas, como número
+y porcentaje. Se indican las unidades, el total de cada columna y los datos faltantes.
+
+\begin{recuerda}
+Informa siempre el centro \textbf{con} su dispersión, y el porcentaje \textbf{con} su denominador. ``El
+50\,\% mejoró'' puede ser uno de dos pacientes.
+\end{recuerda}
+
+\begin{actividad}[la clase en números]
+Registren en el pizarrón la edad, los minutos de traslado y el número de hermanos de todo el grupo.
+Calculen media, mediana y DE de cada una. ¿En cuál se separan más la media y la mediana? ¿Por qué?
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item Explica la diferencia entre estadística descriptiva e inferencial con un ejemplo de salud materna.
+  \item ¿Cuándo conviene informar la mediana en lugar de la media?
+  \item ¿Qué indica la desviación estándar en un estudio de peso al nacer?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Glucosa en ayuno (mg/dL) de cinco pacientes: 88, 92, 95, 101, 180. Calcula media, mediana y DE.
+  ¿Cuál representa mejor al grupo?
+  \item Con la distribución de la figura~\ref{fig:normal}, ¿entre qué pesos está el 95\,\% central,
+  aproximadamente? ¿Qué puntuación z tiene un bebé de 4100 g?
+  \item ¿Qué gráfica usarías para: (a) grupo sanguíneo; (b) IMC en hombres y mujeres; (c) casos de dengue
+  por semana; (d) edad y presión sistólica?
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item Busca una gráfica engañosa en la prensa. ¿Qué truco usa?
+\end{ejs}

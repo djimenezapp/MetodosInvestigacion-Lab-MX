@@ -1,0 +1,181 @@
+\chapter{Tipos de estudio}
+\label{cap:tipos}
+
+\begin{objetivos}
+\begin{itemize}
+  \item Clasificar un estudio según la intervención, la comparación, el tiempo y la unidad de análisis.
+  \item Describir los diseños principales, con sus ventajas y limitaciones.
+  \item Elegir el diseño adecuado para una pregunta.
+  \item Explicar qué diseños permiten hablar de causa y con qué reservas.
+\end{itemize}
+\end{objetivos}
+
+\section{Cuatro preguntas para clasificar cualquier estudio}
+
+\begin{enumerate}
+  \item \textbf{¿El investigador interviene?} Si asigna quién recibe qué, es
+  \concepto{experimental}. Si solo observa, es \concepto{observacional} (no experimental).
+  \item \textbf{¿Compara grupos o relaciona variables?} Si solo describe, es
+  \concepto{descriptivo}; si compara o relaciona, es \concepto{analítico}.
+  \item \textbf{¿Cuántas veces mide?} Una vez, \concepto{transversal}; varias veces a las mismas
+  personas, \concepto{longitudinal}.
+  \item \textbf{¿Quién es la unidad de análisis?} La persona, o un grupo completo (un municipio,
+  un país). En el segundo caso es \concepto{ecológico}.
+\end{enumerate}
+
+Aparte está el origen de los datos: \textbf{prospectivo} si se registran a partir de que
+empieza el estudio; \textbf{retrospectivo} si ya existían, por ejemplo, en expedientes.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[font=\sffamily\small,
+  q/.style={rounded corners=3pt,fill=doradoclaro,draw=dorado,text width=3.4cm,align=center,minimum height=1.1cm},
+  r/.style={rounded corners=3pt,fill=guinda,text=white,text width=2.8cm,align=center,minimum height=1.1cm},
+  a/.style={-{Stealth},thick,gris},l/.style={font=\sffamily\footnotesize,color=gris,fill=white,inner sep=1.5pt}]
+  \node[q] (a) at (0,0) {¿Asignas la\\ intervención?};
+  \node[q] (b) at (-4.6,-2.1) {¿La asignas al azar?};
+  \node[q] (c) at (4.6,-2.1) {¿Comparas grupos?};
+  \node[r] (b1) at (-6.6,-4.3) {Ensayo clínico aleatorizado};
+  \node[r] (b2) at (-3.2,-4.3) {Cuasi-\\ experimento};
+  \node[r] (c1) at (1,-4.3) {Estudio\\ descriptivo};
+  \node[q] (d) at (5.8,-4.3) {¿De dónde partes?};
+  \node[r] (d1) at (2.2,-6.7) {Cohorte};
+  \node[r] (d2) at (5.8,-6.7) {Casos y controles};
+  \node[r] (d3) at (9.4,-6.7) {Transversal analítico};
+  \draw[a] (a) -- node[l]{sí} (b); \draw[a] (a) -- node[l]{no} (c);
+  \draw[a] (b) -- node[l]{sí} (b1); \draw[a] (b) -- node[l]{no} (b2);
+  \draw[a] (c) -- node[l]{no} (c1); \draw[a] (c) -- node[l]{sí} (d);
+  \draw[a] (d) -- node[l,pos=.6,left=1pt]{exposición} (d1); \draw[a] (d) -- node[l]{desenlace} (d2);
+  \draw[a] (d) -- node[l,pos=.6,right=1pt]{ambos a la vez} (d3);
+\end{tikzpicture}\end{adjustbox}
+\caption{Árbol para identificar el tipo de estudio.}
+\label{fig:arbol}
+\end{figure}
+
+\section{Los diseños, uno por uno}
+
+\subsection{Estudios descriptivos}
+Incluyen el \textbf{reporte de caso}, la \textbf{serie de casos} y el \textbf{estudio de
+prevalencia}. Responden cuántos, quiénes, dónde y cuándo. Son el primer aviso de una
+enfermedad nueva, pero no prueban asociaciones porque no hay con quién comparar.
+
+\subsection{Transversal analítico}
+Mide la exposición y el desenlace al mismo tiempo. Es rápido y barato, y permite estimar la
+prevalencia. Su punto débil es la \concepto{temporalidad}: si encuentras que las personas con
+depresión hacen menos ejercicio, no sabes qué fue primero.
+
+\subsection{Casos y controles}
+Parte del desenlace: reúne a personas con la enfermedad (casos) y sin ella (controles) y
+averigua qué exposiciones tuvieron. Es el diseño ideal para enfermedades raras o de larga
+evolución. Con él, Doll y Hill mostraron la relación entre tabaco y cáncer de pulmón
+\parencite{doll1950}. Es sensible al \textbf{sesgo de memoria} (quien está enfermo recuerda más) y a
+una mala elección de los controles, que deben venir de la misma población que produjo los casos.
+
+\subsection{Cohorte}
+Parte de la exposición: sigue a expuestos y no expuestos, todos sin la enfermedad al inicio,
+y registra quién enferma. Deja claro qué ocurrió primero y permite calcular la incidencia y el
+riesgo relativo. Cuesta tiempo y dinero, y las \textbf{pérdidas de seguimiento} lo pueden
+arruinar. Una cohorte puede ser retrospectiva si se reconstruye con registros.
+
+\subsection{Ensayo clínico aleatorizado}
+El investigador asigna \textbf{al azar} la intervención. El azar reparte de manera pareja, en
+promedio, todo lo demás: la edad, la gravedad y hasta lo que nadie midió. Por eso es el mejor
+diseño para probar el efecto de un tratamiento. Se refuerza con el \textbf{cegamiento} y con
+el \textbf{análisis por intención de tratar} (cada quien se analiza en el grupo que le tocó). No
+siempre es ético ni posible: nadie puede asignar a alguien a fumar.
+
+\subsection{Cuasi-experimento}
+Hay intervención, pero no azar; por ejemplo, un taller en una clínica y la clínica vecina como
+comparación. Es frecuente en educación y en salud pública.
+
+\subsection{Estudio ecológico}
+Compara grupos. Sirve para generar hipótesis y vigilar políticas, con un riesgo conocido, la
+\concepto{falacia ecológica}: suponer que lo que ocurre entre países ocurre entre personas. Los
+modelos epidemiológicos por región, como los SEIRD aplicados a la COVID-19 en Oaxaca
+\parencite{jimenez2025}, también trabajan con conteos agregados.
+
+\subsection{Revisión sistemática y metaanálisis}
+Reúnen todos los estudios sobre una pregunta con un método explícito; el metaanálisis además
+combina sus resultados. Valen tanto como los estudios que incluyen.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{L{2.2cm}L{2.7cm}YYL{2.1cm}}
+\toprule
+\cabeza Diseño & \sffamily\bfseries Punto de partida & \sffamily\bfseries Ventajas & \sffamily\bfseries Limitaciones & \sffamily\bfseries Medida \\
+\midrule
+Transversal & Ambos a la vez & Rápido, barato, da prevalencia & No sabe qué fue primero & Prevalencia, RP, RM \\
+Casos y controles & Desenlace & Enfermedades raras, varias exposiciones & Sesgo de memoria y de selección & RM (OR) \\
+Cohorte & Exposición & Temporalidad clara, incidencia & Caro, largo, pérdidas & RR, tasas \\
+Ensayo clínico & Asignación al azar & Controla la confusión & Costo, ética, participantes muy seleccionados & RR, RRA, NNT \\
+Ecológico & Grupos & Datos ya disponibles & Falacia ecológica & Correlación, tasas \\
+\bottomrule
+\end{tabularx}
+\caption{Comparación de los diseños. RP: razón de prevalencias; RM: razón de momios; RR: riesgo
+relativo; RRA: reducción del riesgo absoluto; NNT: número necesario a tratar
+(capítulo~\ref{cap:asociacion}).}
+\label{tab:disenos}
+\end{table}
+
+\section{Una misma pregunta, cuatro diseños}
+
+\begin{caso}{transmisión de VIH de madre a hijo}
+¿Cómo se estudiaría la relación entre el tratamiento antirretroviral en el embarazo y la
+transmisión del virus al bebé?
+
+\begin{itemize}
+  \item \textbf{Transversal.} En un solo momento se registra, en un grupo de bebés de madres con
+  VIH, si la madre recibió tratamiento y si el bebé tiene la infección.
+  \item \textbf{Casos y controles.} Se comparan bebés con VIH (casos) y sin VIH (controles),
+  todos de madres con el virus, y se revisa en el expediente si hubo tratamiento.
+  \item \textbf{Cohorte.} Se sigue desde el embarazo a mujeres con VIH, con y sin tratamiento
+  oportuno (por ejemplo, según el momento del diagnóstico), hasta conocer el estado del bebé.
+  \item \textbf{Ensayo clínico.} Se asigna al azar. Hoy \textbf{no sería ético} usar un grupo sin
+  tratamiento, porque ya se sabe que protege. Sí se pueden comparar dos esquemas activos.
+\end{itemize}
+
+\textbf{¿Cuál conviene?} Para estudiar factores de riesgo, la cohorte. Para probar un esquema,
+el ensayo. En un hospital con pocos casos y poco presupuesto, casos y controles con expedientes.
+\end{caso}
+
+\section{La jerarquía de la evidencia, sin exagerar}
+
+Suele dibujarse una pirámide con la opinión de expertos en la base y las revisiones sistemáticas
+de ensayos en la punta. Ayuda, pero vale para preguntas sobre \emph{tratamientos}. Para un
+pronóstico, el mejor diseño es la cohorte; para una prevalencia, un transversal con muestra al
+azar; para entender por qué la gente no acude, un estudio cualitativo. Además, un ensayo mal
+hecho vale menos que una buena cohorte.
+
+\begin{recuerda}
+Las palabras de la pregunta anuncian el diseño. ``¿Qué tan frecuente es\ldots?'' lleva a un
+transversal descriptivo. ``¿Qué factores se asocian\ldots?'', a un estudio analítico. ``¿Reduce
+este tratamiento\ldots?'', a un ensayo clínico. ``¿Cómo viven\ldots?'', a uno cualitativo.
+\end{recuerda}
+
+\begin{actividad}[adivina el diseño]
+El profesor lee seis resúmenes de artículos sin decir el tipo de estudio. Cada equipo levanta
+una tarjeta con su respuesta y la defiende con el árbol de la figura~\ref{fig:arbol}.
+\end{actividad}
+
+\ejercicios
+\bloque{Repaso}
+\begin{ejs}
+  \item ¿Qué diferencia a una cohorte de un estudio de casos y controles?
+  \item ¿Por qué la asignación al azar ayuda a hablar de causa?
+  \item ¿Qué es la falacia ecológica?
+\end{ejs}
+\bloque{Aplicación}
+\begin{ejs}
+  \item Identifica el diseño: (a) se sigue diez años a trabajadores expuestos y no expuestos a
+  solventes; (b) se comparan 80 pacientes con cáncer gástrico y 160 sin él, y se les pregunta su
+  dieta pasada; (c) se encuesta una sola vez a 400 alumnos sobre sueño y promedio; (d) se sortea
+  quién recibe una vacuna y quién un placebo; (e) se correlaciona el consumo de sal con la
+  mortalidad por infarto en 30 países.
+  \item Para el estudio de obesidad infantil del capítulo~\ref{cap:planteamiento}, justifica por
+  qué se eligió un transversal analítico y qué ganarías con una cohorte.
+\end{ejs}
+\bloque{Reflexión}
+\begin{ejs}
+  \item ¿Qué preguntas importantes de tu escuela \emph{no} se pueden responder con un ensayo
+  clínico?
+\end{ejs}

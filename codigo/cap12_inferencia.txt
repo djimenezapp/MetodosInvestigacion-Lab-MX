@@ -1,0 +1,15 @@
+IC95 de 72/240: 0.300 (0.242 a 0.358) EE=0.0296
+IC95 media 3100, DE 450, n=100: EE=45.0, 3012 a 3188 (z)
+Ji cuadrada: 4.241 gl=1 p=0.0395
+[[24.55 75.45]
+ [29.45 90.55]]
+  proporciones [0.18 0.3 ]
+Fisher: 0.0573 esperados [[3.5 6.5]
+ [3.5 6.5]]
+Welch: dif=5.32 t=22.21 gl=289.7 p=1.68e-64 IC 4.85 a 5.79
+Mann-Whitney p=2.69e-68
+dif 1 mmHg, DE 12, n=50 por grupo: p=0.6769, IC -3.70 a 5.70
+dif 1 mmHg, DE 12, n=500 por grupo: p=0.1876, IC -0.49 a 2.49
+dif 1 mmHg, DE 12, n=5000 por grupo: p=0.0000, IC 0.53 a 1.47
+Al menos un falso positivo en 20 pruebas: 0.642
+Intervalos que no contienen 30%: 2 de 50

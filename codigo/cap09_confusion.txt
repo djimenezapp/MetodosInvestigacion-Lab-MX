@@ -1,0 +1,4 @@
+Crudo: [82, 1000, 28, 1000] riesgos 0.082 vs 0.028  RR=2.93
+Fumadores RR=1.00
+No fumadores RR=1.00
+RR de Mantel-Haenszel: 1.00

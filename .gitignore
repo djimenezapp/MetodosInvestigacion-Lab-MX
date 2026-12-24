@@ -1,0 +1,13 @@
+*.aux
+*.log
+*.toc
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+libro/main.pdf
+node_modules/
+__pycache__/
