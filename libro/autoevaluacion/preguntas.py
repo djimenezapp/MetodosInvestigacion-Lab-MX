@@ -132,7 +132,7 @@ def baraja(n):
         m = o[1:]; r.shuffle(m); m.insert(p, o[0]); out.append((q, m, p, j))
     return out
 def cap(P):
-    s = [r"\section*{Autoevaluación}",
+    s = [r"\needspace{16\baselineskip}", r"\section*{Autoevaluación}",
          r"Elige la respuesta correcta. Las respuestas están en el apéndice~\ref{ap:solucionario}.",
          r"\begin{multicols}{2}\small\raggedright", r"\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=6pt]"]
     for q, m, p, j in P:

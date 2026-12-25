@@ -306,11 +306,102 @@ B.grafica = async ({ s, C, d }) => {
   };
   if (d.grafico === "doughnut") { opts.holeSize = 55; opts.dataLabelFormatCode = d.formato || "0"; }
   else { opts.barDir = "bar"; opts.valAxisMinVal = 0; opts.dataLabelPosition = "outEnd"; opts.showLegend = false; opts.dataLabelFormatCode = d.formato || "0.0"; }
-  s.addChart(d.grafico === "doughnut" ? "doughnut" : "bar", [{ name: d.serie, labels: d.etiquetas, values: d.valores }], opts);
+  if (d.columnas) { opts.barDir = "col"; opts.barGapWidthPct = d.hueco === undefined ? 60 : d.hueco; }
+  if (d.series) { opts.showLegend = true; opts.legendPos = "b"; }
+  if (d.sinValores) opts.showValue = false;
+  if (d.ejeX) { opts.showCatAxisTitle = true; opts.catAxisTitle = d.ejeX; opts.catAxisTitleFontSize = 14; opts.catAxisTitleColor = HEX.accent5; opts.catAxisTitleFontFace = "+mn-lt"; }
+  if (d.ejeY) { opts.showValAxisTitle = true; opts.valAxisTitle = d.ejeY; opts.valAxisTitleFontSize = 14; opts.valAxisTitleColor = HEX.accent5; opts.valAxisTitleFontFace = "+mn-lt"; }
+  const datos = d.series ? d.series.map((x) => ({ name: x.n, labels: d.etiquetas, values: x.v })) : [{ name: d.serie, labels: d.etiquetas, values: d.valores }];
+  if (!d.series && d.grafico !== "doughnut") opts.chartColors = d.etiquetas.map((_, i) => d.unColor ? HEX.dk2 : [HEX.dk2, HEX.accent2, HEX.accent3, HEX.accent4, HEX.accent5][i % 5]);
+  s.addChart(d.grafico === "doughnut" ? "doughnut" : "bar", datos, opts);
   s.addShape("roundRect", { x: 8.4, y: 1.5, w: W - MX - 8.4, h: 5.1, fill: { color: C.background2 }, line: { type: "none" }, rectRadius: 0.1, objectName: "grafica-panel" });
   T(s, d.panelTitulo, { x: 8.7, y: 1.75, w: W - MX - 9.0, h: 0.5, fontSize: 18, bold: true, color: C.text2 });
   T(s, d.panel.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < d.panel.length - 1 } })),
-    { x: 8.7, y: 2.35, w: W - MX - 9.0, h: 4.0, fontSize: 15, color: C.text1, paraSpaceAfter: 8 });
+    { x: 8.7, y: 2.35, w: W - MX - 9.0, h: 4.0, fontSize: 17, color: C.text1, paraSpaceAfter: 8 });
+};
+
+// texto con _{sub} y ^{super}
+const marcas = (t, o) => t.split(/([_^]\{[^}]*\})/).filter(Boolean).map((p) => {
+  const m = p.match(/^([_^])\{(.*)\}$/);
+  return { text: m ? m[2] : p, options: Object.assign({}, o, m ? (m[1] === "_" ? { subscript: true } : { superscript: true }) : {}) };
+});
+
+B.formula = async ({ s, C, d }) => {
+  s.addText(d.titulo, { placeholder: "title" });
+  s.addShape("roundRect", { x: MX, y: 1.55, w: 7.3, h: 2.35, fill: { color: C.background2 }, line: { type: "none" }, rectRadius: 0.1, objectName: "formula-tarjeta" });
+  const f = { fontFace: THEME.headFontFace, fontSize: d.tam || 32, color: C.text2, align: "center", valign: "middle" };
+  if (d.num) {
+    const wl = d.wl || 1.6, xf = MX + 0.3 + wl, wf = 7.3 - 0.6 - wl;
+    T(s, marcas(d.lhs + " =", {}), Object.assign({}, f, { x: MX + 0.3, y: 1.55, w: wl, h: 2.35, align: "right" }));
+    T(s, marcas(d.num, {}), Object.assign({}, f, { x: xf + 0.2, y: 1.8, w: wf - 0.2, h: 0.85 }));
+    s.addShape("line", { x: xf + 0.4, y: 2.73, w: wf - 0.6, h: 0, line: { color: C.text2, width: 2 }, objectName: "formula-fraccion" });
+    T(s, marcas(d.den, {}), Object.assign({}, f, { x: xf + 0.2, y: 2.8, w: wf - 0.2, h: 0.85 }));
+  } else T(s, marcas(d.lhs, {}), Object.assign({}, f, { x: MX + 0.2, y: 1.55, w: 6.9, h: 2.35 }));
+  s.addShape("roundRect", { x: MX, y: 4.15, w: 7.3, h: 2.55, fill: { color: "E6F2F1" }, line: { type: "none" }, rectRadius: 0.1, objectName: "formula-ejemplo" });
+  T(s, d.ejemploTitulo || "Con nuestros datos", { x: MX + 0.35, y: 4.3, w: 6.6, h: 0.4, fontSize: 17, bold: true, color: C.accent3 });
+  T(s, marcas(d.ejemplo, {}), { x: MX + 0.35, y: 4.75, w: 6.6, h: 0.9, fontSize: 19, color: C.text1, valign: "middle" });
+  T(s, marcas(d.resultado, {}), { x: MX + 0.35, y: 5.7, w: 6.6, h: 0.85, fontSize: 26, bold: true, color: C.text2, fontFace: THEME.headFontFace, valign: "middle" });
+  T(s, d.dondeTitulo || "Qué es cada letra", { x: 8.3, y: 1.6, w: 4.4, h: 0.45, fontSize: 18, bold: true, color: C.text2 });
+  const hh = Math.min(1.15, 4.6 / d.donde.length);
+  d.donde.forEach(([k, t], i) => {
+    const y = 2.15 + i * hh;
+    s.addShape("roundRect", { x: 8.3, y: y + 0.05, w: 1.05, h: Math.min(0.65, hh - 0.1), fill: { color: i % 2 ? C.accent2 : C.text2 }, line: { type: "none" }, rectRadius: 0.1, objectName: `formula-letra-${i}` });
+    T(s, marcas(k, {}), { x: 8.3, y: y + 0.05, w: 1.05, h: Math.min(0.65, hh - 0.1), fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle" });
+    T(s, t, { x: 9.5, y: y + 0.02, w: 3.25, h: hh - 0.05, fontSize: 16, color: C.text1, valign: "top" });
+  });
+};
+
+// cajas [id, texto, x, y, w, h, color] y flechas [de, a, etiqueta]
+B.diagrama = async ({ s, C, d }) => {
+  s.addText(d.titulo, { placeholder: "title" });
+  const pal = { guinda: C.text2, dorado: C.accent2, verde: C.accent3, ambar: C.accent4, gris: C.accent5, rosa: C.background2, crema: C.accent6 };
+  const caj = {};
+  d.cajas.forEach((c) => (caj[c[0]] = c));
+  (d.flechas || []).forEach(([a, b], i) => {
+    const A = caj[a], D = caj[b], ca = [A[2] + A[4] / 2, A[3] + A[5] / 2], cb = [D[2] + D[4] / 2, D[3] + D[5] / 2];
+    const borde = (Q, c, o) => { const dx = o[0] - c[0], dy = o[1] - c[1], t = Math.min(dx ? Q[4] / 2 / Math.abs(dx) : 9, dy ? Q[5] / 2 / Math.abs(dy) : 9); return [c[0] + dx * t, c[1] + dy * t]; };
+    const p = borde(A, ca, cb), q = borde(D, cb, ca);
+    s.addShape("line", { x: Math.min(p[0], q[0]), y: Math.min(p[1], q[1]), w: Math.abs(q[0] - p[0]), h: Math.abs(q[1] - p[1]), flipH: q[0] < p[0] - 0.001, flipV: q[1] < p[1] - 0.001, line: { color: C.accent5, width: 2.25, endArrowType: "triangle" }, objectName: `flecha-${i}` });
+  });
+  d.cajas.forEach(([id, t, x, y, w, h, col]) => {
+    const claro = col === "rosa" || col === "crema";
+    s.addShape("roundRect", { x, y, w, h, fill: { color: pal[col || "guinda"] }, line: { type: "none" }, rectRadius: 0.1, objectName: "caja-" + id });
+    const [a, ...r] = t.split("\n");
+    T(s, [{ text: a, options: { bold: true, fontSize: 18, breakLine: r.length > 0 } }].concat(r.length ? [{ text: r.join(" "), options: { fontSize: 15 } }] : []),
+      { x: x + 0.1, y, w: w - 0.2, h, color: claro ? C.text2 : C.background1, align: "center", valign: "middle" });
+  });
+  if (d.nota) {
+    s.addShape("roundRect", { x: MX, y: 6.0, w: W - 2 * MX, h: 0.75, fill: { color: C.accent6 }, line: { type: "none" }, rectRadius: 0.08, objectName: "diagrama-nota" });
+    T(s, d.nota, { x: MX + 0.3, y: 6.0, w: W - 2 * MX - 0.6, h: 0.75, fontSize: 17, color: C.text1, valign: "middle" });
+  }
+};
+
+B.gantt = async ({ s, C, d }) => {
+  s.addText(d.titulo, { placeholder: "title" });
+  const x0 = 4.1, anc = W - MX - x0, m = anc / d.meses.length, y0 = 2.0, hh = 4.3 / d.tareas.length;
+  const pal = { guinda: C.text2, dorado: C.accent2, verde: C.accent3, ambar: C.accent4 };
+  d.meses.forEach((t, i) => T(s, t, { x: x0 + i * m, y: 1.5, w: m, h: 0.4, fontSize: 15, bold: true, color: C.accent5, align: "center", valign: "middle" }));
+  d.tareas.forEach(([t, a, b, col], i) => {
+    const y = y0 + i * hh;
+    T(s, t, { x: MX, y, w: x0 - MX - 0.2, h: hh, fontSize: 17, color: C.text1, valign: "middle" });
+    s.addShape("rect", { x: x0, y: y + 0.07, w: anc, h: hh - 0.14, fill: { color: C.background2 }, line: { type: "none" }, objectName: `gantt-fondo-${i}` });
+    s.addShape("roundRect", { x: x0 + a * m, y: y + 0.07, w: (b - a) * m, h: hh - 0.14, fill: { color: pal[col] }, line: { type: "none" }, rectRadius: 0.06, objectName: `gantt-barra-${i}` });
+  });
+  if (d.nota) T(s, d.nota, { x: MX, y: 6.42, w: W - 2 * MX, h: 0.45, fontSize: 16, italic: true, color: C.accent5, valign: "middle" });
+};
+
+B.diana = async ({ s, C, d }) => {
+  s.addText(d.titulo, { placeholder: "title" });
+  const an = (W - 2 * MX) / 3;
+  d.dianas.forEach((q, i) => {
+    const cx = MX + an * i + an / 2, cy = 3.2;
+    [[1.6, C.background2], [1.12, C.background1], [0.66, C.accent2], [0.24, C.background1]].forEach(([r, col], j) =>
+      s.addShape("ellipse", { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, fill: { color: col }, line: { type: "none" }, objectName: `diana-${i}-${j}` }));
+    q.p.forEach(([a, b], j) => s.addShape("ellipse", { x: cx + a - 0.1, y: cy - b - 0.1, w: 0.2, h: 0.2, fill: { color: C.text2 }, line: { color: C.background1, width: 0.75 }, objectName: `tiro-${i}-${j}` }));
+    T(s, q.t, { x: cx - an / 2 + 0.15, y: 5.0, w: an - 0.3, h: 0.5, fontSize: 19, bold: true, color: C.text2, align: "center", valign: "middle" });
+    T(s, q.d, { x: cx - an / 2 + 0.25, y: 5.5, w: an - 0.5, h: 1.0, fontSize: 17, color: C.text1, align: "center" });
+  });
+  T(s, d.nota || "", { x: MX, y: 6.5, w: W - 2 * MX, h: 0.35, fontSize: 13, italic: true, color: C.accent5 });
 };
 
 B.cierre = async ({ s, C, d }) => {
@@ -331,6 +422,10 @@ B.cierre = async ({ s, C, d }) => {
 // ---------- construcción ----------
 async function construir(num) {
   const cap = require(`./contenido/cap${String(num).padStart(2, "0")}.js`);
+  // espacio duro para que no se separen las cifras de su símbolo ni los millares
+  const pega = (v) => typeof v === "string" ? v.replace(/(\d) %/g, "$1\u00A0%").replace(/(\d) (?=000\b)/g, "$1\u00A0")
+    : Array.isArray(v) ? v.map(pega) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "formato" ? x : pega(x)])) : v;
+  cap.diapositivas = pega(cap.diapositivas);
   const { pres, C } = nuevaPresentacion(cap);
   let seccion = null;
   for (const d of cap.diapositivas) {

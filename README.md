@@ -27,7 +27,7 @@ libro/      LaTeX: main.tex, estilo.sty, capitulos/, evaluacion/, autoevaluacion
 codigo/     programas de Python que calculan los ejemplos y las figuras (la salida de cada uno está en el .txt)
 codigo/datos/   base simulada de la práctica 3 (sucia y limpia)
 pdf/        versión compilada
-diapositivas/   un PowerPoint por capítulo (Unidad I lista), con notas del profesor
+diapositivas/   un PowerPoint por capítulo (capítulos 1 a 15, programa completo), con notas del profesor
 ```
 
 ## Compilar
