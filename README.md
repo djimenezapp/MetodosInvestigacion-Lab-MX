@@ -49,4 +49,4 @@ Los tumores de mama son datos reales (*Breast Cancer Wisconsin Diagnostic*, scik
 
 Texto y figuras: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
 
-Versión 0.2 (diciembre de 2026), en desarrollo.
+Versión 0.3 (diciembre de 2026), en desarrollo.
